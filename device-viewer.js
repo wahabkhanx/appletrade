@@ -3,6 +3,183 @@
 'use strict';
 const license = 'https://creativecommons.org/licenses/by/4.0/';
 const assets = {
+  "11": {
+    "url": "assets/iphone-3d/iphone-11.glb",
+    "author": "atomle",
+    "source": "https://sketchfab.com/3d-models/iphone-11-558b8e99bbd4483b9bb2182d8dc72de2",
+    "orientation": "0deg 0deg 0deg",
+    "changes": "Optimized for web",
+    "finishes": {
+      "Purple": {},
+      "Black": {
+        "rjZBcwgXmeNssMr": "#27272b",
+        "daWPeTsFgjqatVY": "#242428",
+        "lAnurazBaSrgctP": "#39393d",
+        "cpCRQJEjwskJfrh": "#39393d",
+        "XQgLyqgSmnudXQJ": "#27272b",
+        "zxfwxKHwauVfXRZ": [
+          0.0202885630566524,
+          0.0202885630566524,
+          0.024157632448504756,
+          0.4
+        ],
+        "iqBhVDhZFwZMJQW": [
+          0.0202885630566524,
+          0.0202885630566524,
+          0.024157632448504756,
+          0.4
+        ],
+        "HeITATdTtCnXcQK": "#696b70"
+      },
+      "Green": {
+        "rjZBcwgXmeNssMr": "#c8ded2",
+        "daWPeTsFgjqatVY": "#b1ccbd",
+        "lAnurazBaSrgctP": "#b9d3c5",
+        "cpCRQJEjwskJfrh": "#b9d3c5",
+        "XQgLyqgSmnudXQJ": "#c8ded2",
+        "zxfwxKHwauVfXRZ": [
+          0.5775804404296506,
+          0.7304607400903537,
+          0.6444796819705821,
+          0.4
+        ],
+        "iqBhVDhZFwZMJQW": [
+          0.5775804404296506,
+          0.7304607400903537,
+          0.6444796819705821,
+          0.4
+        ],
+        "HeITATdTtCnXcQK": "#769b87"
+      },
+      "Yellow": {
+        "rjZBcwgXmeNssMr": "#f9e275",
+        "daWPeTsFgjqatVY": "#e2c656",
+        "lAnurazBaSrgctP": "#f7df6e",
+        "cpCRQJEjwskJfrh": "#f7df6e",
+        "XQgLyqgSmnudXQJ": "#f9e275",
+        "zxfwxKHwauVfXRZ": [
+          0.9473065367331999,
+          0.7605245046752924,
+          0.17788841598362912,
+          0.4
+        ],
+        "iqBhVDhZFwZMJQW": [
+          0.9473065367331999,
+          0.7605245046752924,
+          0.17788841598362912,
+          0.4
+        ],
+        "HeITATdTtCnXcQK": "#b99e3f"
+      },
+      "Product Red": {
+        "rjZBcwgXmeNssMr": "#c82338",
+        "daWPeTsFgjqatVY": "#a91e34",
+        "lAnurazBaSrgctP": "#ca2d43",
+        "cpCRQJEjwskJfrh": "#ca2d43",
+        "XQgLyqgSmnudXQJ": "#c82338",
+        "zxfwxKHwauVfXRZ": [
+          0.5775804404296506,
+          0.016807375752887384,
+          0.03954623527673284,
+          0.4
+        ],
+        "iqBhVDhZFwZMJQW": [
+          0.5775804404296506,
+          0.016807375752887384,
+          0.03954623527673284,
+          0.4
+        ],
+        "HeITATdTtCnXcQK": "#82182b"
+      },
+      "White": {
+        "rjZBcwgXmeNssMr": "#eeedeb",
+        "daWPeTsFgjqatVY": "#cacbc9",
+        "lAnurazBaSrgctP": "#eeedeb",
+        "cpCRQJEjwskJfrh": "#eeedeb",
+        "XQgLyqgSmnudXQJ": "#eeedeb",
+        "zxfwxKHwauVfXRZ": [
+          0.8549926081242338,
+          0.846873231509858,
+          0.8307698767746546,
+          0.4
+        ],
+        "iqBhVDhZFwZMJQW": [
+          0.8549926081242338,
+          0.846873231509858,
+          0.8307698767746546,
+          0.4
+        ],
+        "HeITATdTtCnXcQK": "#8f9396"
+      }
+    }
+  },
+  "12": {
+    "url": "assets/iphone-3d/iphone-12.glb",
+    "author": "Peter_D",
+    "source": "https://sketchfab.com/3d-models/iphone-12-7a25ef49798d4ebb91e2177ee8e65f2d",
+    "orientation": "0deg 0deg 0deg",
+    "changes": "Author’s original finish materials remapped to one geometry and optimized for web",
+    "nativeVariants": [
+      "Purple",
+      "Product Red",
+      "Green",
+      "Black",
+      "White"
+    ],
+    "finishes": {
+      "Black": {},
+      "White": {},
+      "Product Red": {},
+      "Green": {},
+      "Blue": {},
+      "Purple": {}
+    }
+  },
+  "13": {
+    "url": "assets/iphone-3d/iphone-13.glb",
+    "author": "kirigami318",
+    "source": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "orientation": "0deg 0deg 0deg",
+    "changes": "Optimized for web",
+    "finishes": {
+      "Starlight": {},
+      "Midnight": {
+        "side_metal_ip": "#22262d",
+        "white_mark": "#22262d",
+        "body_utama_ip": "#282e38",
+        "back_metal_ip": "#2f3642",
+        "metallic_ip_logo": "#22262d"
+      },
+      "Blue": {
+        "side_metal_ip": "#3b677e",
+        "white_mark": "#3b677e",
+        "body_utama_ip": "#48768f",
+        "back_metal_ip": "#5d8ca4",
+        "metallic_ip_logo": "#3b677e"
+      },
+      "Pink": {
+        "side_metal_ip": "#caa7a6",
+        "white_mark": "#caa7a6",
+        "body_utama_ip": "#f0d2cf",
+        "back_metal_ip": "#efcac7",
+        "metallic_ip_logo": "#caa7a6"
+      },
+      "Product Red": {
+        "side_metal_ip": "#9f1827",
+        "white_mark": "#9f1827",
+        "body_utama_ip": "#bf2336",
+        "back_metal_ip": "#ce303c",
+        "metallic_ip_logo": "#9f1827"
+      },
+      "Green": {
+        "side_metal_ip": "#3c503a",
+        "white_mark": "#3c503a",
+        "body_utama_ip": "#526748",
+        "back_metal_ip": "#596f51",
+        "metallic_ip_logo": "#3c503a"
+      }
+    }
+  },
   "17pro": {
     "url": "https://raw.githubusercontent.com/quentin-pla/phone-mockup-studio/9908f2c321787779b6e028cba1ab67cd29a6a6dd/source/iphone_17_pro.glb",
     "author": "Ranguel",
@@ -102,7 +279,67 @@ const assets = {
     "changes": null,
     "orientation": "0deg 0deg 0deg",
     "finishes": {
-      "Black Titanium": {}
+      "Black Titanium": {},
+      "White Titanium": {
+        "yhcAXNGcJWCqtIS": "#e3e0da",
+        "oZRkkORNzkufnGD": "#e3e0da",
+        "eShKpuMNVJTRrgg": {
+          "color": "#b9b8b5",
+          "dropColorTexture": true
+        },
+        "PpwUTnTFZJXxCoE": {
+          "color": "#b9b8b5",
+          "dropColorTexture": true
+        },
+        "kUhjpatHUvkBwfM": {
+          "color": "#b9b8b5",
+          "dropColorTexture": true
+        },
+        "eHgELfGhsUorIYR": "#b9b8b5",
+        "dxCVrUCvYhjVxqy": "#b9b8b5",
+        "mvjnAONQuIshyfX": "#b9b8b5",
+        "dwrMminMXjXXeek": "#c2bfb8"
+      },
+      "Blue Titanium": {
+        "yhcAXNGcJWCqtIS": "#404857",
+        "oZRkkORNzkufnGD": "#404857",
+        "eShKpuMNVJTRrgg": {
+          "color": "#353c47",
+          "dropColorTexture": true
+        },
+        "PpwUTnTFZJXxCoE": {
+          "color": "#353c47",
+          "dropColorTexture": true
+        },
+        "kUhjpatHUvkBwfM": {
+          "color": "#353c47",
+          "dropColorTexture": true
+        },
+        "eHgELfGhsUorIYR": "#353c47",
+        "dxCVrUCvYhjVxqy": "#353c47",
+        "mvjnAONQuIshyfX": "#353c47",
+        "dwrMminMXjXXeek": "#303846"
+      },
+      "Natural Titanium": {
+        "yhcAXNGcJWCqtIS": "#a9a39a",
+        "oZRkkORNzkufnGD": "#a9a39a",
+        "eShKpuMNVJTRrgg": {
+          "color": "#8c857d",
+          "dropColorTexture": true
+        },
+        "PpwUTnTFZJXxCoE": {
+          "color": "#8c857d",
+          "dropColorTexture": true
+        },
+        "kUhjpatHUvkBwfM": {
+          "color": "#8c857d",
+          "dropColorTexture": true
+        },
+        "eHgELfGhsUorIYR": "#8c857d",
+        "dxCVrUCvYhjVxqy": "#8c857d",
+        "mvjnAONQuIshyfX": "#8c857d",
+        "dwrMminMXjXXeek": "#827c75"
+      }
     }
   },
   "14promax": {
@@ -112,7 +349,205 @@ const assets = {
     "orientation": "0deg 0deg 0deg",
     "changes": "Converted to GLB and optimized for the web",
     "finishes": {
-      "Deep Purple": {}
+      "Deep Purple": {},
+      "Space Black": {
+        "LJBezuBxKRoHnAp": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rNCplyWedyfORFh": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "WqbAhnIPgrrhfXS": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "IBtgGxCVyZhjKZM": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "LtesZnUOMbBEAoi": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "xHgtbqndQshkTKG": {
+          "color": "#313136",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "jFPFAvCbiqflbQV": {
+          "color": "#3e3e43",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "KxzouvBYEgdZhMo": {
+          "color": "#212125",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Silver": {
+        "LJBezuBxKRoHnAp": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rNCplyWedyfORFh": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "WqbAhnIPgrrhfXS": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "IBtgGxCVyZhjKZM": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "LtesZnUOMbBEAoi": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "xHgtbqndQshkTKG": {
+          "color": "#c4c7ce",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "jFPFAvCbiqflbQV": {
+          "color": "#e6e6e5",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "KxzouvBYEgdZhMo": {
+          "color": "#9c9ea4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Gold": {
+        "LJBezuBxKRoHnAp": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rNCplyWedyfORFh": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "WqbAhnIPgrrhfXS": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "IBtgGxCVyZhjKZM": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "LtesZnUOMbBEAoi": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "xHgtbqndQshkTKG": {
+          "color": "#c6ac7d",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "jFPFAvCbiqflbQV": {
+          "color": "#e5d3ae",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "KxzouvBYEgdZhMo": {
+          "color": "#a68753",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
     }
   },
   "16plus": {
@@ -122,7 +557,67 @@ const assets = {
     "orientation": "0deg 0deg 0deg",
     "changes": "Converted to GLB and optimized for the web",
     "finishes": {
-      "Teal": {}
+      "Teal": {},
+      "Black": {
+        "Back_Cover": {
+          "color": "#343438",
+          "dropColorTexture": true
+        },
+        "Rim_Buttons": {
+          "color": "#24242a",
+          "dropColorTexture": true
+        },
+        "Antenna": {
+          "color": "#46464a",
+          "dropColorTexture": true
+        },
+        "Glass_Camera_Logo": "#46464a"
+      },
+      "White": {
+        "Back_Cover": {
+          "color": "#f1f0ed",
+          "dropColorTexture": true
+        },
+        "Rim_Buttons": {
+          "color": "#d5d6d8",
+          "dropColorTexture": true
+        },
+        "Antenna": {
+          "color": "#c3c6ca",
+          "dropColorTexture": true
+        },
+        "Glass_Camera_Logo": "#c3c6ca"
+      },
+      "Pink": {
+        "Back_Cover": {
+          "color": "#eaa3be",
+          "dropColorTexture": true
+        },
+        "Rim_Buttons": {
+          "color": "#cc7797",
+          "dropColorTexture": true
+        },
+        "Antenna": {
+          "color": "#d085a1",
+          "dropColorTexture": true
+        },
+        "Glass_Camera_Logo": "#d085a1"
+      },
+      "Ultramarine": {
+        "Back_Cover": {
+          "color": "#7f89c8",
+          "dropColorTexture": true
+        },
+        "Rim_Buttons": {
+          "color": "#616eac",
+          "dropColorTexture": true
+        },
+        "Antenna": {
+          "color": "#5765aa",
+          "dropColorTexture": true
+        },
+        "Glass_Camera_Logo": "#5765aa"
+      }
     }
   },
   "16promax": {
@@ -186,6 +681,509 @@ const assets = {
         "Metal_Camera_Frame": "#bdb294"
       }
     }
+  },
+  "12pro": {
+    "url": "assets/iphone-3d/iphone-12-pro.glb",
+    "author": "DatSketch",
+    "source": "https://sketchfab.com/3d-models/iphone-12-pro-05dfc991665e45c68c8b7062136c0c6e",
+    "orientation": "0deg 0deg 0deg",
+    "changes": "Optimized for web",
+    "finishes": {
+      "Pacific Blue": {},
+      "Graphite": {
+        "BodyFrame": "#4e4e50",
+        "Body": "#5b5b5c",
+        "Antenna": "#4e4e50",
+        "PacificBlue": "#515055",
+        "Flash2": "#515055",
+        "Logo": "#4e4e50"
+      },
+      "Silver": {
+        "BodyFrame": "#c5c7c6",
+        "Body": "#deddd8",
+        "Antenna": "#c5c7c6",
+        "PacificBlue": "#d9dadb",
+        "Flash2": "#d9dadb",
+        "Logo": "#c5c7c6"
+      },
+      "Gold": {
+        "BodyFrame": "#bead90",
+        "Body": "#e6d7bb",
+        "Antenna": "#bead90",
+        "PacificBlue": "#dabf92",
+        "Flash2": "#dabf92",
+        "Logo": "#bead90"
+      }
+    }
+  },
+  "duo": {
+    "url": "assets/iphone-3d/iphone-duo-folded.glb",
+    "author": "Michael Walker",
+    "source": "https://github.com/mgwalkerjr95/iphone-duo-cad",
+    "orientation": "0deg 0deg 0deg",
+    "changes": "Folded exterior oriented upright and simplified for mobile",
+    "previewNote": "folded preview",
+    "finishes": {
+      "Night Sky": {
+        "mat_8": "#343943",
+        "mat_9": "#292e37",
+        "mat_12": "#20252c",
+        "mat_5": "#333a47",
+        "mat_11": "#50565f"
+      },
+      "Star White": {
+        "mat_8": "#e6e4e1",
+        "mat_9": "#c9cbd0",
+        "mat_12": "#a8adb6",
+        "mat_5": "#aeb4bf",
+        "mat_11": "#e1dfda"
+      }
+    }
+  },
+  "11pro": {
+    "url": "assets/iphone-3d/iphone-11-pro.glb",
+    "author": "atomle",
+    "source": "https://sketchfab.com/3d-models/iphone-11-pro-c049b6a929654d8dab3a2d896792382f",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Midnight Green": {},
+      "Space Gray": {
+        "opsWxvtxhhdArPR": [
+          0.08021982031446832,
+          0.08021982031446832,
+          0.08437621154414882,
+          0.501
+        ],
+        "aTYmtOUXwRorUjr": "#3e4044",
+        "DqeuHrUxVrfdViw": "#505052",
+        "qGrRHDsViNqBlfT": "#393b3d",
+        "fALzAKkuWIJVCNd": "#505052",
+        "JiDFHXedfjcGxHh": "#3e4044",
+        "RABYYPBuJvjycAr": "#3e4044"
+      },
+      "Silver": {
+        "opsWxvtxhhdArPR": [
+          0.7529422167760779,
+          0.7605245046752924,
+          0.7529422167760779,
+          0.501
+        ],
+        "aTYmtOUXwRorUjr": "#c5c7c7",
+        "DqeuHrUxVrfdViw": "#e1e2e1",
+        "qGrRHDsViNqBlfT": "#edecea",
+        "fALzAKkuWIJVCNd": "#e1e2e1",
+        "JiDFHXedfjcGxHh": "#c5c7c7",
+        "RABYYPBuJvjycAr": "#c5c7c7"
+      },
+      "Gold": {
+        "opsWxvtxhhdArPR": [
+          0.6583748172794485,
+          0.4793201831008268,
+          0.3467040563550296,
+          0.501
+        ],
+        "aTYmtOUXwRorUjr": "#af9379",
+        "DqeuHrUxVrfdViw": "#d4b89f",
+        "qGrRHDsViNqBlfT": "#e1c7af",
+        "fALzAKkuWIJVCNd": "#d4b89f",
+        "JiDFHXedfjcGxHh": "#af9379",
+        "RABYYPBuJvjycAr": "#af9379"
+      }
+    },
+    "changes": "Optimized for web"
+  },
+  "13pro": {
+    "url": "assets/iphone-3d/iphone-13-pro.glb",
+    "author": "DatSketch",
+    "source": "https://sketchfab.com/3d-models/iphone-13-pro-0c34a039d50e42f4b46738ec26929c15",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Sierra Blue": {},
+      "Graphite": {
+        "Frame": "#515455",
+        "Frame2": "#3d4040",
+        "Antenna": "#3d4040",
+        "Body": "#555658",
+        "Logo": "#3c4142",
+        "Camera_Frame.001": "#515455",
+        "Camera_Frame": "#3d4040"
+      },
+      "Gold": {
+        "Frame": "#d9c39c",
+        "Frame2": "#b79d77",
+        "Antenna": "#b79d77",
+        "Body": "#e3d1b9",
+        "Logo": "#aa916f",
+        "Camera_Frame.001": "#d9c39c",
+        "Camera_Frame": "#b79d77"
+      },
+      "Silver": {
+        "Frame": "#d9dadd",
+        "Frame2": "#bfc1c5",
+        "Antenna": "#bfc1c5",
+        "Body": "#e9e9e9",
+        "Logo": "#a8a9ad",
+        "Camera_Frame.001": "#d9dadd",
+        "Camera_Frame": "#bfc1c5"
+      },
+      "Alpine Green": {
+        "Frame": "#566157",
+        "Frame2": "#3f4940",
+        "Antenna": "#3f4940",
+        "Body": "#606d5b",
+        "Logo": "#46554a",
+        "Camera_Frame.001": "#566157",
+        "Camera_Frame": "#3f4940"
+      }
+    },
+    "changes": "Optimized for web"
+  },
+  "12promax": {
+    "url": "assets/iphone-3d/iphone-12-pro-max.glb",
+    "author": "Pattjjee",
+    "source": "https://sketchfab.com/3d-models/iphone12-pro-max-aeaa332036754dcd8fc276415e9169b6",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Pacific Blue": {
+        "Back_iPhone": "#3f6a81",
+        "matallic_sides": "#304e62",
+        "Material.001": "#4e7a90"
+      },
+      "Graphite": {
+        "Back_iPhone": "#59595a",
+        "matallic_sides": "#3e4043",
+        "Material.001": "#515054"
+      },
+      "Silver": {
+        "Back_iPhone": "#e3e1de",
+        "matallic_sides": "#c3c7c8",
+        "Material.001": "#d7d8d8"
+      },
+      "Gold": {
+        "Back_iPhone": "#e5d3b5",
+        "matallic_sides": "#b9a285",
+        "Material.001": "#d1b88f"
+      }
+    },
+    "changes": "Separated stray duplicate lens, added inactive screen and optimized for web"
+  },
+  "14pro": {
+    "url": "assets/iphone-3d/iphone-14-pro.glb",
+    "author": "akshatmittal",
+    "source": "https://sketchfab.com/3d-models/iphone-14-pro-bfdd9206815a44cfa22b2cb8ca090285",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Deep Purple": {},
+      "Space Black": {
+        "bZROOPOiLjgxXco": {
+          "color": "#45434a",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rtbEBFMezPcOZMO": {
+          "color": "#303035",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "MYwEKINUxjuEFCb": {
+          "color": "#303035",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "GvPXONTFSPgDOVX": {
+          "color": "#4c4852",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UkPiTIAEqPRXoFl": {
+          "color": "#4c4852",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "BmmElbwDWoAmUem": {
+          "color": "#4c4852",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sNUViKgBYFRkbUv": {
+          "color": "#303035",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "zUhwurABMrsnAAI": {
+          "color": "#303035",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UOVFaiWjvRSLOuf": {
+          "color": "#77737b",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Silver": {
+        "bZROOPOiLjgxXco": {
+          "color": "#e2e0dd",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rtbEBFMezPcOZMO": {
+          "color": "#bfc1c4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "MYwEKINUxjuEFCb": {
+          "color": "#bfc1c4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "GvPXONTFSPgDOVX": {
+          "color": "#dedfe4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UkPiTIAEqPRXoFl": {
+          "color": "#dedfe4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "BmmElbwDWoAmUem": {
+          "color": "#dedfe4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sNUViKgBYFRkbUv": {
+          "color": "#bfc1c4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "zUhwurABMrsnAAI": {
+          "color": "#bfc1c4",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UOVFaiWjvRSLOuf": {
+          "color": "#a3a5a8",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Gold": {
+        "bZROOPOiLjgxXco": {
+          "color": "#e5d3af",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rtbEBFMezPcOZMO": {
+          "color": "#c3ab7e",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "MYwEKINUxjuEFCb": {
+          "color": "#c3ab7e",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "GvPXONTFSPgDOVX": {
+          "color": "#dfc996",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UkPiTIAEqPRXoFl": {
+          "color": "#dfc996",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "BmmElbwDWoAmUem": {
+          "color": "#dfc996",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sNUViKgBYFRkbUv": {
+          "color": "#c3ab7e",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "zUhwurABMrsnAAI": {
+          "color": "#c3ab7e",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        },
+        "UOVFaiWjvRSLOuf": {
+          "color": "#b79d6f",
+          "emissive": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "changes": "Optimized for web"
+  },
+  "se3": {
+    "url": "assets/iphone-3d/iphone-se-3.glb",
+    "author": "SCD PERFORMANCE (3Duamodels)",
+    "source": "https://sketchfab.com/3d-models/free-iphone-se-2022-iphone-face-sdc-blacktm-3af0814f9b5a4e38a1564b6bf74f9a58",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Midnight": {},
+      "Starlight": {
+        "Material.001": "#e0dfd8",
+        "AppleTrade outer trim": "#cacac3",
+        "Material.014": "#dedcd6"
+      },
+      "Product Red": {
+        "Material.001": "#bd1e31",
+        "AppleTrade outer trim": "#aa1e2d",
+        "Material.014": "#be2435"
+      }
+    },
+    "changes": "Removed extra rear markings, separated paint from the Home button and optimized for web"
+  },
+  "11promax": {
+    "url": "assets/iphone-3d/iphone-11-pro-max.glb",
+    "author": "SCD PERFORMANCE (3Duamodels)",
+    "source": "https://sketchfab.com/3d-models/iphone-11-pro-max-free-download-1f6f94e76a5d466fb210f6408de81768",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Space Gray": {
+        "Material.011": "#505052",
+        "Material.008": "#3e4044",
+        "Material.001": "#393b3d",
+        "Material.013": "#393b3d"
+      },
+      "Silver": {
+        "Material.011": "#e1e2e1",
+        "Material.008": "#c5c7c7",
+        "Material.001": "#edecea",
+        "Material.013": "#edecea"
+      },
+      "Gold": {
+        "Material.011": "#d4b89f",
+        "Material.008": "#af9379",
+        "Material.001": "#e1c7af",
+        "Material.013": "#e1c7af"
+      },
+      "Midnight Green": {
+        "Material.011": "#667b6d",
+        "Material.008": "#405648",
+        "Material.001": "#738779",
+        "Material.013": "#738779"
+      }
+    },
+    "changes": "Removed non-factory bottom wordmark and optimized for web"
+  },
+  "12mini": {
+    "url": "assets/iphone-3d/iphone-12-mini.glb",
+    "author": "Vladyslav Holhanov",
+    "source": "https://sketchfab.com/3d-models/iphone-12-mini-9a60722bc2384c27a049834bfb6785a3",
+    "orientation": "0deg 0deg 0deg",
+    "finishes": {
+      "Black": {
+        "Mini back glass": "#2d2e32",
+        "Mini aluminum rail": "#25262b"
+      },
+      "White": {
+        "Mini back glass": "#edeee9",
+        "Mini aluminum rail": "#d0d1cc"
+      },
+      "Product Red": {
+        "Mini back glass": "#d33745",
+        "Mini aluminum rail": "#a82435"
+      },
+      "Green": {
+        "Mini back glass": "#d2e3c9",
+        "Mini aluminum rail": "#a0ba99"
+      },
+      "Blue": {
+        "Mini back glass": "#45719a",
+        "Mini aluminum rail": "#2a5277"
+      },
+      "Purple": {
+        "Mini back glass": "#d7ccef",
+        "Mini aluminum rail": "#b5a7cf"
+      }
+    },
+    "changes": "Separated and finished the original geometry, with an inactive display; optimized for web"
   }
 };
 const states = new WeakMap();
@@ -201,13 +1199,22 @@ function getChoice(model, category, finish) {
   return asset && Object.hasOwn(asset.finishes, finish) ? { asset, materials: asset.finishes[finish] } : null;
 }
 function applyFinish(viewer, paint) {
-  // First resolve all names. If the file changes upstream, never show its wrong stock colour.
-  const entries = Object.entries(paint).map(([name, color]) => {
-    const pbr = viewer.model?.materials.find(material => material.name === name)?.pbrMetallicRoughness;
-    if (!pbr || typeof pbr.setBaseColorFactor !== 'function') throw Error('Finish material unavailable: ' + name);
-    return [pbr, color];
+  const entries = Object.entries(paint).map(([name, value]) => {
+    const material = viewer.model?.materials.find(m => m.name === name);
+    const pbr = material?.pbrMetallicRoughness;
+    const opts = typeof value === 'string' || Array.isArray(value) ? { color:value } : value;
+    if (!pbr || typeof pbr.setBaseColorFactor !== 'function' ||
+        (opts.dropColorTexture && typeof pbr.baseColorTexture?.setTexture !== 'function') ||
+        (opts.emissive && typeof material.setEmissiveFactor !== 'function')) {
+      throw Error('Finish material unavailable: ' + name);
+    }
+    return [material, pbr, opts];
   });
-  entries.forEach(([pbr, color]) => pbr.setBaseColorFactor(color));
+  entries.forEach(([material, pbr, opts]) => {
+    if (opts.dropColorTexture) pbr.baseColorTexture.setTexture(null);
+    if (opts.emissive) material.setEmissiveFactor(opts.emissive);
+    pbr.setBaseColorFactor(opts.color);
+  });
 }
 function attributionLink(url, label) {
   const a = document.createElement('a');
@@ -234,47 +1241,57 @@ function update(model, category, finish, photo = document.getElementById('select
   }
   const { asset, materials } = choice;
   const adapted = Object.keys(materials).length !== 0;
+  const namedVariant = asset.nativeVariants?.includes(finish) ? finish : null;
+  const previousOrbit = prior?.device === device ? prior.viewer?.getCameraOrbit?.() : null;
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'at-view-toggle'; toggle.setAttribute('aria-pressed','false');
   toggle.textContent = '3D view'; host.append(toggle); status.textContent = finish + ' product photo';
   function show() {
     host.classList.add('at-show-3d');
     toggle.disabled = false; toggle.textContent = 'Photo'; toggle.setAttribute('aria-pressed','true');
-    status.replaceChildren(document.createTextNode(finish + (adapted ? ' · adapted finish · ' : ' · ')),
+    status.replaceChildren(document.createTextNode(finish + (adapted ? ' · adapted finish · ' : ' · ') + (asset.previewNote ? asset.previewNote + ' · ' : '')),
       attributionLink(asset.source, asset.author), document.createTextNode(' · '), attributionLink(license, 'CC BY 4.0'));
     if (asset.changes) status.title = asset.changes + (adapted ? '; finish colours adapted by AppleTrade.ae' : '');
     else status.title = adapted ? 'Finish colours adapted by AppleTrade.ae' : '';
   }
   function loadView() {
-    state.wants3D = true; toggle.disabled = true; status.textContent = 'Loading ' + finish + ' 3D preview…'; status.title = '';
-    loadLibrary().then(() => {
+    state.wants3D = true; toggle.disabled = true;
+    status.textContent = 'Loading ' + finish + ' 3D preview…'; status.title = '';
+    let view;
+    function fail() {
+      clearTimeout(state.timer);
       if (states.get(host) !== state) return;
-      const view = document.createElement('model-viewer');
+      view?.remove(); state.viewer = null; state.wants3D = false;
+      host.classList.remove('at-show-3d'); toggle.disabled = false; toggle.textContent = 'Retry 3D';
+      toggle.setAttribute('aria-pressed','false'); status.textContent = '3D unavailable · ' + finish + ' product photo';
+    }
+    state.timer = setTimeout(fail, 45000);
+    loadLibrary().then(() => {
+      if (states.get(host) !== state || !state.wants3D) return;
+      view = document.createElement('model-viewer');
       view.setAttribute('camera-controls',''); view.setAttribute('touch-action','pan-y');
       view.setAttribute('interaction-prompt','none'); view.setAttribute('loading','eager');
-      view.setAttribute('orientation', asset.orientation); view.setAttribute('camera-orbit','35deg 75deg auto');
+      view.setAttribute('orientation', asset.orientation);
+      const orbit = previousOrbit;
+      view.setAttribute('camera-orbit', orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
+        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : '35deg 75deg auto');
       view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
-      function fail() {
+      function ready() {
+        if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
         clearTimeout(state.timer);
-        if (states.get(host) !== state) return;
-        view.remove(); state.viewer = null; state.wants3D = false; host.classList.remove('at-show-3d');
-        toggle.disabled = false; toggle.textContent = 'Retry 3D'; toggle.setAttribute('aria-pressed','false');
-        status.textContent = '3D unavailable · ' + finish + ' product photo';
+        try { applyFinish(view, materials); } catch (_) { fail(); return; }
+        state.viewer = view; show();
       }
       view.addEventListener('error', fail, { once:true });
       view.addEventListener('load', () => {
-        clearTimeout(state.timer);
-        if (states.get(host) !== state || !view.isConnected) return;
-        try { applyFinish(view, materials); } catch (_) { fail(); return; }
-        state.viewer = view;
-        show();
+        if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
+        if (!namedVariant) { ready(); return; }
+        if (!view.availableVariants?.includes(namedVariant)) { fail(); return; }
+        view.addEventListener('variant-applied', ready, { once:true });
+        view.variantName = namedVariant;
       }, { once:true });
-      host.append(view); state.timer = setTimeout(fail, 45000); view.src = asset.url;
-    }).catch(() => {
-      if (states.get(host) !== state) return;
-      state.wants3D = false; toggle.disabled = false; toggle.textContent = 'Retry 3D';
-      status.textContent = '3D unavailable · ' + finish + ' product photo';
-    });
+      host.append(view); view.src = asset.url;
+    }).catch(fail);
   }
   toggle.addEventListener('click', () => {
     if (host.classList.contains('at-show-3d')) {
