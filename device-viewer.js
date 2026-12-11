@@ -180,6 +180,201 @@ const assets = {
       }
     }
   },
+  "14": {
+    "url": "assets/iphone-3d/preview-14.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Midnight": {
+        "Case rails": "#222a36",
+        "Rear glass": "#292f3b",
+        "Camera surround": "#252d39",
+        "Lens outer trim": "#374559",
+        "Rear device mark": "#39424f"
+      },
+      "Purple": {
+        "Case rails": "#d4c6dd",
+        "Rear glass": "#e6dbea",
+        "Camera surround": "#d9cbe2",
+        "Lens outer trim": "#c6b8d0",
+        "Rear device mark": "#a394b1"
+      },
+      "Starlight": {
+        "Case rails": "#e6dfcf",
+        "Rear glass": "#f8f1e6",
+        "Camera surround": "#f1e9dd",
+        "Lens outer trim": "#dfd6c8",
+        "Rear device mark": "#b7ae9f"
+      },
+      "Product Red": {
+        "Case rails": "#a90423",
+        "Rear glass": "#d91933",
+        "Camera surround": "#c5102a",
+        "Lens outer trim": "#ae051f",
+        "Rear device mark": "#96101e"
+      },
+      "Blue": {
+        "Case rails": "#98afc6",
+        "Rear glass": "#b7c8dc",
+        "Camera surround": "#a8bdd3",
+        "Lens outer trim": "#8aabc5",
+        "Rear device mark": "#758fae"
+      },
+      "Yellow": {
+        "Case rails": "#f5d46c",
+        "Rear glass": "#fae399",
+        "Camera surround": "#f7de86",
+        "Lens outer trim": "#e7c158",
+        "Rear device mark": "#c9a44e"
+      }
+    }
+  },
+  "15": {
+    "url": "assets/iphone-3d/preview-15.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#292d30",
+        "Rear glass": "#3a3d40",
+        "Camera surround": "#35383a",
+        "Lens outer trim": "#2a2d31",
+        "Rear device mark": "#444a4d"
+      },
+      "Green": {
+        "Case rails": "#c3d9c6",
+        "Rear glass": "#d9e9d7",
+        "Camera surround": "#d0e3ce",
+        "Lens outer trim": "#bccfb9",
+        "Rear device mark": "#98b7a5"
+      },
+      "Yellow": {
+        "Case rails": "#eadca4",
+        "Rear glass": "#f5ebbf",
+        "Camera surround": "#f2e6b4",
+        "Lens outer trim": "#e2d294",
+        "Rear device mark": "#bbae7f"
+      },
+      "Pink": {
+        "Case rails": "#e7bac6",
+        "Rear glass": "#f7dce3",
+        "Camera surround": "#f1d2dc",
+        "Lens outer trim": "#e5b6c4",
+        "Rear device mark": "#bd9ca9"
+      },
+      "Blue": {
+        "Case rails": "#b5cbd6",
+        "Rear glass": "#d3e4ec",
+        "Camera surround": "#c7dce7",
+        "Lens outer trim": "#b3ccd8",
+        "Rear device mark": "#91aebc"
+      }
+    }
+  },
+  "16": {
+    "url": "assets/iphone-3d/preview-16.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#27282a",
+        "Rear glass": "#343638",
+        "Camera surround": "#2b2d31",
+        "Lens outer trim": "#292b2f",
+        "Rear device mark": "#424448"
+      },
+      "White": {
+        "Case rails": "#d5d7d9",
+        "Rear glass": "#f4f3ef",
+        "Camera surround": "#e8e7e2",
+        "Lens outer trim": "#d6dada",
+        "Rear device mark": "#b4b8bd"
+      },
+      "Pink": {
+        "Case rails": "#d4729c",
+        "Rear glass": "#ea9fb9",
+        "Camera surround": "#e083a8",
+        "Lens outer trim": "#c7638c",
+        "Rear device mark": "#b57a92"
+      },
+      "Teal": {
+        "Case rails": "#54878a",
+        "Rear glass": "#80afb0",
+        "Camera surround": "#699e9f",
+        "Lens outer trim": "#4c8285",
+        "Rear device mark": "#4d8080"
+      },
+      "Ultramarine": {
+        "Case rails": "#5364b3",
+        "Rear glass": "#7c8bd9",
+        "Camera surround": "#6878d4",
+        "Lens outer trim": "#485aa3",
+        "Rear device mark": "#465aa5"
+      }
+    }
+  },
+  "17": {
+    "url": "assets/iphone-3d/preview-17.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#2d2d2f",
+        "Rear glass": "#38383b",
+        "Camera surround": "#303035",
+        "Lens outer trim": "#262629",
+        "Rear device mark": "#494950"
+      },
+      "White": {
+        "Case rails": "#e0e0e0",
+        "Rear glass": "#f2f1f0",
+        "Camera surround": "#e8e8e8",
+        "Lens outer trim": "#d4d4d6",
+        "Rear device mark": "#adadaf"
+      },
+      "Mist Blue": {
+        "Case rails": "#adc0d4",
+        "Rear glass": "#cbd9e6",
+        "Camera surround": "#b8cde3",
+        "Lens outer trim": "#a5bacf",
+        "Rear device mark": "#899fb6"
+      },
+      "Sage": {
+        "Case rails": "#a6b7a0",
+        "Rear glass": "#c1ccba",
+        "Camera surround": "#b4c3aa",
+        "Lens outer trim": "#a0b095",
+        "Rear device mark": "#8b9f82"
+      },
+      "Lavender": {
+        "Case rails": "#b5aecb",
+        "Rear glass": "#d0c9df",
+        "Camera surround": "#c3bad9",
+        "Lens outer trim": "#b1a9c9",
+        "Rear device mark": "#9b90b7"
+      }
+    }
+  },
   "17pro": {
     "url": "https://raw.githubusercontent.com/quentin-pla/phone-mockup-studio/9908f2c321787779b6e028cba1ab67cd29a6a6dd/source/iphone_17_pro.glb",
     "author": "Ranguel",
@@ -1160,6 +1355,347 @@ const assets = {
       }
     },
     "changes": "Separated and finished the original geometry, with an inactive display; optimized for web"
+  },
+  "14plus": {
+    "url": "assets/iphone-3d/preview-14-plus.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Midnight": {
+        "Case rails": "#222a36",
+        "Rear glass": "#292f3b",
+        "Camera surround": "#252d39",
+        "Lens outer trim": "#374559",
+        "Rear device mark": "#39424f"
+      },
+      "Purple": {
+        "Case rails": "#d4c6dd",
+        "Rear glass": "#e6dbea",
+        "Camera surround": "#d9cbe2",
+        "Lens outer trim": "#c6b8d0",
+        "Rear device mark": "#a394b1"
+      },
+      "Starlight": {
+        "Case rails": "#e6dfcf",
+        "Rear glass": "#f8f1e6",
+        "Camera surround": "#f1e9dd",
+        "Lens outer trim": "#dfd6c8",
+        "Rear device mark": "#b7ae9f"
+      },
+      "Product Red": {
+        "Case rails": "#a90423",
+        "Rear glass": "#d91933",
+        "Camera surround": "#c5102a",
+        "Lens outer trim": "#ae051f",
+        "Rear device mark": "#96101e"
+      },
+      "Blue": {
+        "Case rails": "#98afc6",
+        "Rear glass": "#b7c8dc",
+        "Camera surround": "#a8bdd3",
+        "Lens outer trim": "#8aabc5",
+        "Rear device mark": "#758fae"
+      },
+      "Yellow": {
+        "Case rails": "#f5d46c",
+        "Rear glass": "#fae399",
+        "Camera surround": "#f7de86",
+        "Lens outer trim": "#e7c158",
+        "Rear device mark": "#c9a44e"
+      }
+    }
+  },
+  "15plus": {
+    "url": "assets/iphone-3d/preview-15-plus.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#292d30",
+        "Rear glass": "#3a3d40",
+        "Camera surround": "#35383a",
+        "Lens outer trim": "#2a2d31",
+        "Rear device mark": "#444a4d"
+      },
+      "Green": {
+        "Case rails": "#c3d9c6",
+        "Rear glass": "#d9e9d7",
+        "Camera surround": "#d0e3ce",
+        "Lens outer trim": "#bccfb9",
+        "Rear device mark": "#98b7a5"
+      },
+      "Yellow": {
+        "Case rails": "#eadca4",
+        "Rear glass": "#f5ebbf",
+        "Camera surround": "#f2e6b4",
+        "Lens outer trim": "#e2d294",
+        "Rear device mark": "#bbae7f"
+      },
+      "Pink": {
+        "Case rails": "#e7bac6",
+        "Rear glass": "#f7dce3",
+        "Camera surround": "#f1d2dc",
+        "Lens outer trim": "#e5b6c4",
+        "Rear device mark": "#bd9ca9"
+      },
+      "Blue": {
+        "Case rails": "#b5cbd6",
+        "Rear glass": "#d3e4ec",
+        "Camera surround": "#c7dce7",
+        "Lens outer trim": "#b3ccd8",
+        "Rear device mark": "#91aebc"
+      }
+    }
+  },
+  "15pro": {
+    "url": "assets/iphone-3d/preview-15-pro.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black Titanium": {
+        "Case rails": "#3a3b3c",
+        "Rear glass": "#454547",
+        "Camera surround": "#404042",
+        "Lens outer trim": "#363739",
+        "Rear device mark": "#4a4c4d"
+      },
+      "White Titanium": {
+        "Case rails": "#cdcac4",
+        "Rear glass": "#e9e7e3",
+        "Camera surround": "#ddd9d2",
+        "Lens outer trim": "#d1cec7",
+        "Rear device mark": "#aaa6a0"
+      },
+      "Blue Titanium": {
+        "Case rails": "#354253",
+        "Rear glass": "#465365",
+        "Camera surround": "#3a4558",
+        "Lens outer trim": "#354053",
+        "Rear device mark": "#535f74"
+      },
+      "Natural Titanium": {
+        "Case rails": "#a8a195",
+        "Rear glass": "#bcb4a8",
+        "Camera surround": "#b3aca0",
+        "Lens outer trim": "#a19a8f",
+        "Rear device mark": "#928b80"
+      }
+    }
+  },
+  "16pro": {
+    "url": "assets/iphone-3d/preview-16-pro.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black Titanium": {
+        "Case rails": "#383737",
+        "Rear glass": "#49494b",
+        "Camera surround": "#414143",
+        "Lens outer trim": "#3a3a3d",
+        "Rear device mark": "#535356"
+      },
+      "White Titanium": {
+        "Case rails": "#cdcac7",
+        "Rear glass": "#ecebe8",
+        "Camera surround": "#e1ded9",
+        "Lens outer trim": "#d1ceca",
+        "Rear device mark": "#aaabaa"
+      },
+      "Natural Titanium": {
+        "Case rails": "#a7a29c",
+        "Rear glass": "#bcb9b3",
+        "Camera surround": "#b1ada6",
+        "Lens outer trim": "#a6a19b",
+        "Rear device mark": "#8f8b84"
+      },
+      "Desert Titanium": {
+        "Case rails": "#bf9c82",
+        "Rear glass": "#d9bcab",
+        "Camera surround": "#cfad98",
+        "Lens outer trim": "#b48f78",
+        "Rear device mark": "#ac8a73"
+      }
+    }
+  },
+  "18pro": {
+    "url": "assets/iphone-3d/preview-18-pro.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#2b2c2f",
+        "Rear glass": "#333437",
+        "Camera surround": "#303136",
+        "Lens outer trim": "#242529",
+        "Rear device mark": "#434447"
+      },
+      "Silver": {
+        "Case rails": "#c9cccf",
+        "Rear glass": "#e9e9eb",
+        "Camera surround": "#d5d7da",
+        "Lens outer trim": "#c6c8cd",
+        "Rear device mark": "#b1b3b7"
+      },
+      "Glacier": {
+        "Case rails": "#96afbf",
+        "Rear glass": "#b5cad7",
+        "Camera surround": "#a5bdcd",
+        "Lens outer trim": "#87a4b8",
+        "Rear device mark": "#7896ae"
+      },
+      "Burgundy": {
+        "Case rails": "#683037",
+        "Rear glass": "#762f3a",
+        "Camera surround": "#6b3038",
+        "Lens outer trim": "#56232b",
+        "Rear device mark": "#8d4850"
+      }
+    }
+  },
+  "18promax": {
+    "url": "assets/iphone-3d/preview-18-pro-max.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "Case rails": "#2b2c2f",
+        "Rear glass": "#333437",
+        "Camera surround": "#303136",
+        "Lens outer trim": "#242529",
+        "Rear device mark": "#434447"
+      },
+      "Silver": {
+        "Case rails": "#c9cccf",
+        "Rear glass": "#e9e9eb",
+        "Camera surround": "#d5d7da",
+        "Lens outer trim": "#c6c8cd",
+        "Rear device mark": "#b1b3b7"
+      },
+      "Glacier": {
+        "Case rails": "#96afbf",
+        "Rear glass": "#b5cad7",
+        "Camera surround": "#a5bdcd",
+        "Lens outer trim": "#87a4b8",
+        "Rear device mark": "#7896ae"
+      },
+      "Burgundy": {
+        "Case rails": "#683037",
+        "Rear glass": "#762f3a",
+        "Camera surround": "#6b3038",
+        "Lens outer trim": "#56232b",
+        "Rear device mark": "#8d4850"
+      }
+    }
+  },
+  "16e": {
+    "url": "assets/iphone-3d/16e.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "28deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "finish_frame": "#202023",
+        "finish_back": "#252528",
+        "finish_camera_rim": "#242528",
+        "finish_mark": "#373739"
+      },
+      "White": {
+        "finish_frame": "#cecfce",
+        "finish_back": "#efefec",
+        "finish_camera_rim": "#dadada",
+        "finish_mark": "#b3b3b6"
+      }
+    }
+  },
+  "17e": {
+    "url": "assets/iphone-3d/17e.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "28deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Black": {
+        "finish_frame": "#202023",
+        "finish_back": "#252528",
+        "finish_camera_rim": "#242528",
+        "finish_mark": "#373739"
+      },
+      "White": {
+        "finish_frame": "#d3d3d2",
+        "finish_back": "#f2f1ef",
+        "finish_camera_rim": "#dfdfdf",
+        "finish_mark": "#b3b4b8"
+      },
+      "Soft Pink": {
+        "finish_frame": "#e0b5bc",
+        "finish_back": "#f1d8de",
+        "finish_camera_rim": "#e3b9c2",
+        "finish_mark": "#c597a2"
+      }
+    }
+  },
+  "13mini": {
+    "url": "assets/iphone-3d/preview-13-mini.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://support.apple.com/en-us/108044",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "previewNote": "independent preview",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Midnight": {},
+      "Starlight": {},
+      "Product Red": {},
+      "Blue": {},
+      "Pink": {},
+      "Green": {}
+    },
+    "nativeVariants": [
+      "Starlight",
+      "Product Red",
+      "Blue",
+      "Pink",
+      "Green"
+    ],
+    "adaptedFinish": true
   }
 };
 const states = new WeakMap();
@@ -1216,7 +1752,7 @@ function update(model, category, finish, photo = document.getElementById('select
     return;
   }
   const { asset, materials } = choice;
-  const adapted = Object.keys(materials).length !== 0;
+  const adapted = asset.adaptedFinish || Object.keys(materials).length !== 0;
   const namedVariant = asset.nativeVariants?.includes(finish) ? finish : null;
   const previousOrbit = prior?.device === device ? prior.viewer?.getCameraOrbit?.() : null;
   const toggle = document.createElement('button');
@@ -1226,7 +1762,7 @@ function update(model, category, finish, photo = document.getElementById('select
     host.classList.add('at-show-3d');
     toggle.disabled = false; toggle.textContent = 'Photo'; toggle.setAttribute('aria-pressed','true');
     status.replaceChildren(document.createTextNode(finish + (adapted ? ' · adapted finish · ' : ' · ') + (asset.previewNote ? asset.previewNote + ' · ' : '')),
-      attributionLink(asset.source, asset.author), document.createTextNode(' · '), attributionLink(license, 'CC BY 4.0'));
+      attributionLink(asset.source, asset.author), ...(asset.componentSource ? [document.createTextNode(' · '), attributionLink(asset.componentSource, 'mark: kirigami318, CC BY 4.0')] : [document.createTextNode(' · '), attributionLink(license, 'CC BY 4.0')]));
     if (asset.changes) status.title = asset.changes + (adapted ? '; finish colours adapted by AppleTrade.ae' : '');
     else status.title = adapted ? 'Finish colours adapted by AppleTrade.ae' : '';
   }
@@ -1250,7 +1786,7 @@ function update(model, category, finish, photo = document.getElementById('select
       view.setAttribute('orientation', asset.orientation);
       const orbit = previousOrbit;
       view.setAttribute('camera-orbit', orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
-        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : '35deg 75deg auto');
+        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (asset.startOrbit || '35deg 75deg auto'));
       view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
       function ready() {
         if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
