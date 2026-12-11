@@ -1,41 +1,34 @@
-/* Exact-model 3D asset registry. Add only licensed, validated model/finish GLB URLs.
-   Key: category/model-id/finish (case-sensitive). No cross-model or cross-finish substitutes. */
+/* Original procedural 3D geometry, generated as glTF 2.0 per selected model.
+ * These are illustrative device shapes, NOT manufacturer CAD or exact photos.
+ * Exact licensed GLB files can override the procedural preview by catalogue key. */
 (function(){
-  const assets=Object.freeze({});
-  const states=new WeakMap();let library;
-  function loadLibrary(){
-    if(customElements.get('model-viewer'))return Promise.resolve();
-    if(!library)library=Promise.race([import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js').then(()=>customElements.whenDefined('model-viewer')),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Viewer timeout')),12000))]).catch(e=>{library=null;throw e});
-    return library;
-  }
-  function update(model,category,finish,photo=document.getElementById('selectedProductImage')){
-    if(!photo)return;
-    const media=photo.parentElement;
-    const key=[category,model.id,finish].join('/');
-    if(states.get(media)?.key===key&&media.querySelector('.at-view-status'))return;
-    const version={key};states.set(media,version);media.classList.add('at-view-host');
-    media.querySelectorAll('model-viewer,.at-view-status,.at-view-reset').forEach(n=>n.remove());
-    media.classList.remove('at-show-3d');
-    const status=document.createElement('div');status.className='at-view-status';status.setAttribute('role','status');media.append(status);
-    const src=assets[key];
-    if(!src){status.textContent='Product photo · 3D model not available';return}
-    status.textContent='Loading 3D model…';
-    loadLibrary().then(()=>{
-      if(states.get(media)!==version)return;
-      const viewer=document.createElement('model-viewer');
-      viewer.setAttribute('alt',model.name+' in '+finish+' interactive 3D model');
-      viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');
-      viewer.setAttribute('interaction-prompt','none');
-      viewer.setAttribute('camera-orbit','0deg 75deg auto');
-      viewer.setAttribute('shadow-intensity','0.5');
-      const reset=document.createElement('button');reset.type='button';reset.className='at-view-reset';reset.textContent='Reset view';reset.hidden=true;
-      reset.onclick=()=>{viewer.cameraOrbit='0deg 75deg auto';viewer.fieldOfView='auto';viewer.jumpCameraToGoal()};
-      let timer;
-      function fallback(){clearTimeout(timer);if(states.get(media)!==version)return;viewer.remove();reset.remove();media.classList.remove('at-show-3d');status.textContent='Product photo · 3D unavailable'}
-      viewer.addEventListener('error',fallback);
-      viewer.addEventListener('load',()=>{clearTimeout(timer);if(states.get(media)!==version)return;media.classList.add('at-show-3d');status.textContent='Drag to rotate · pinch or scroll to zoom';reset.hidden=false},{once:true});
-      media.append(viewer,reset);timer=setTimeout(fallback,20000);viewer.src=src;
-    }).catch(()=>{if(states.get(media)===version)status.textContent='Product photo · 3D viewer unavailable'});
-  }
-  window.ATViewer={update};
+const exactAssets=Object.freeze({});
+const states=new WeakMap();let library;
+function loadLibrary(){if(customElements.get('model-viewer'))return Promise.resolve();if(!library)library=Promise.race([import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js').then(()=>customElements.whenDefined('model-viewer')),new Promise((_,r)=>setTimeout(()=>r(Error('Viewer timeout')),15000))]).catch(e=>{library=null;throw e});return library}
+function rgb(finish){const s=finish.toLowerCase();const pairs=[[/burgundy|red/,[.44,.10,.17]],[/orange/,[.9,.35,.1]],[/pink|rose/,[.93,.64,.69]],[/purple|lavender/,[.48,.41,.65]],[/blue|glacier/,[.23,.42,.65]],[/green|sage|teal/,[.28,.48,.4]],[/gold|sand|desert|starlight/,[.76,.65,.48]],[/white|silver|natural/,[.78,.79,.81]],[/yellow/,[.85,.75,.25]]];return(pairs.find(p=>p[0].test(s))||[null,[.14,.16,.20]])[1]}
+function modelFile(m,category,finish){
+const positions=[],normals=[],indices=[],views=[],accessors=[],meshes=[],nodes=[],materials=[],chunks=[];let bytes=0;
+function material(c,metal=0,rough=.45){materials.push({pbrMetallicRoughness:{baseColorFactor:[...c,1],metallicFactor:metal,roughnessFactor:rough}});return materials.length-1}
+const body=material(rgb(finish),.65,.34),edge=material(rgb(finish).map(x=>Math.min(1,x*1.18)),.8,.28),glass=material([.024,.035,.065],.25,.18),lens=material([.035,.055,.12],.5,.13),screen=material([.075,.15,.28],.2,.3),keys=material([.07,.075,.09]),band=material(rgb(finish),0,.8),accent=material([.25,.36,.55],.1,.35);
+function buffer(typed,target){const b=new Uint8Array(typed.buffer);const off=bytes;chunks.push(b);bytes+=b.length;const pad=(4-bytes%4)%4;if(pad){chunks.push(new Uint8Array(pad));bytes+=pad}views.push({buffer:0,byteOffset:off,byteLength:b.length,target});return views.length-1}
+function mesh(p,n,idx,mat){const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<p.length;i++) {let k=i%3;min[k]=Math.min(min[k],p[i]);max[k]=Math.max(max[k],p[i])}const pa=accessors.length;accessors.push({bufferView:buffer(new Float32Array(p),34962),componentType:5126,count:p.length/3,type:'VEC3',min,max});const na=accessors.length;accessors.push({bufferView:buffer(new Float32Array(n),34962),componentType:5126,count:n.length/3,type:'VEC3'});const ia=accessors.length;accessors.push({bufferView:buffer(new Uint16Array(idx),34963),componentType:5123,count:idx.length,type:'SCALAR'});meshes.push({primitives:[{attributes:{POSITION:pa,NORMAL:na},indices:ia,material:mat}]});return meshes.length-1}
+function boxMesh(w,h,d,r,mat){const p=[],n=[],ix=[],outline=[];r=Math.min(r,w/2,h/2);for(let k=0;k<4;k++){let cx=(k===0||k===3?1:-1)*(w/2-r),cy=(k<2?1:-1)*(h/2-r);for(let j=0;j<=5;j++){let a=k*Math.PI/2+j*Math.PI/10;outline.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}}const N=outline.length;for(const side of [1,-1]){let st=p.length/3;p.push(0,0,side*d/2);n.push(0,0,side);outline.forEach(v=>{p.push(v[0],v[1],side*d/2);n.push(0,0,side)});for(let i=0;i<N;i++){let a=st+1+i,b=st+1+(i+1)%N;ix.push(...(side===1?[st,a,b]:[st,b,a]))}}for(let i=0;i<N;i++){let a=outline[i],b=outline[(i+1)%N],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,st=p.length/3;p.push(a[0],a[1],-d/2,b[0],b[1],-d/2,b[0],b[1],d/2,a[0],a[1],d/2);for(let j=0;j<4;j++)n.push(dy/l,-dx/l,0);ix.push(st,st+1,st+2,st,st+2,st+3)}return mesh(p,n,ix,mat)}
+function part(w,h,d,r,mat,x=0,y=0,z=0,rotation){const node={mesh:boxMesh(w,h,d,r,mat),translation:[x,y,z]};if(rotation)node.rotation=rotation;nodes.push(node)}
+function rotX(a){return [Math.sin(a/2),0,0,Math.cos(a/2)]}
+function circle(rad,d,mat,x,y,z){part(rad*2,rad*2,d,rad,mat,x,y,z)}
+function handset(w,h,d,x=0,fold=false){part(w,h,d,.085,body,x,0,0);part(w-.018,h-.018,.012,.075,edge,x,0,0);part(w-.045,h-.05,.012,.065,glass,x,0,d/2+.003);part(w-.07,h-.08,.008,.055,screen,x,0,d/2+.012);part(w*.25,.024,.012,.012,glass,x,h*.43,d/2+.021);if(fold)part(.012,h-.08,.012,.004,edge,x,0,d/2+.02)}
+if(category==='iphone'){
+const fold=/duo/i.test(m.id),pro=/pro/i.test(m.id),mini=/mini|se3/i.test(m.id),wide=/max|plus/i.test(m.id);const h=mini?1.36:wide?1.63:1.51,w=h*.48,d=.078;
+if(fold){handset(.69,1.5,.074,-.35,true);handset(.69,1.5,.074,.35,true);part(.045,1.48,.10,.018,edge)}else handset(w,h,d);
+const cx=fold?-.52:-w*.25,cy=h*.30,rad=pro?.092:.075;const count=pro?3:/17e|16e|se3/.test(m.id)?1:2;part(count===1?.19:.32,count===1?.19:.33,.028,.052,edge,cx,cy,-d/2-.017);for(let i=0;i<count;i++){let x=cx+(i===2?.085:-.055),y=cy+(i===0?.073:i===1?-.073:0);if(count===1){x=cx;y=cy}circle(rad,.025,glass,x,y,-d/2-.039);circle(rad*.72,.009,lens,x,y,-d/2-.055)}
+}else if(category==='ipad'){const large=/13/.test(m.id),w=large?1.28:1.12,h=large?1.76:1.54;part(w,h,.055,.065,body);part(w-.055,h-.055,.01,.045,glass,0,0,.031);part(w-.11,h-.11,.006,.025,screen,0,0,.039);circle(.045,.017,lens,-w*.39,h*.40,-.037)}
+else if(category==='macbook'){const w=/15|16/.test(m.id)?2.2:1.9;part(w,1.28,.065,.045,body,0,-.31,.34,rotX(-Math.PI/2));part(w,1.22,.06,.045,body,0,.27,-.33,rotX(-.18));part(w-.10,1.10,.012,.035,glass,0,.27,-.291,rotX(-.18));part(w-.17,1.02,.008,.025,screen,0,.27,-.280,rotX(-.18));part(w*.38,.36,.008,.035,edge,0,-.269,.65,rotX(-Math.PI/2));for(let row=0;row<5;row++)for(let col=0;col<12;col++)part(w*.059,.082,.012,.008,keys,(col-5.5)*w*.067,-.265,.02+row*.095,rotX(-Math.PI/2))}
+else if(category==='watch'){const ultra=/ultra/.test(m.id),w=ultra?.66:.59,h=ultra?.76:.68;part(w*.65,1.55,.055,.10,band);part(w,h,.16,.12,body);part(w-.055,h-.055,.016,.10,glass,0,0,.087);part(w-.105,h-.105,.008,.07,screen,0,0,.10);circle(.065,.027,edge,w/2+.025,.09,0);for(let i=0;i<3;i++)circle(.07,.008,accent,(i-1)*.135,-.08,.11)}
+else return null;
+const data=new Uint8Array(bytes);let o=0;for(const chunk of chunks){data.set(chunk,o);o+=chunk.length}let str='';for(let i=0;i<data.length;i+=8192)str+=String.fromCharCode(...data.subarray(i,i+8192));const gltf={asset:{version:'2.0',generator:'AppleTrade original illustrative geometry'},scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],nodes,meshes,materials,accessors,bufferViews:views,buffers:[{byteLength:bytes,uri:'data:application/octet-stream;base64,'+btoa(str)}]};return URL.createObjectURL(new Blob([JSON.stringify(gltf)],{type:'model/gltf+json'}))}
+function update(model,category,finish,photo=document.getElementById('selectedProductImage')){
+if(!photo)return;const media=photo.parentElement,key=[category,model.id,finish].join('/'),old=states.get(media);if(old?.key===key&&media.querySelector('.at-view-status'))return;if(old?.url)URL.revokeObjectURL(old.url);if(old?.timer)clearTimeout(old.timer);const state={key};states.set(media,state);media.classList.add('at-view-host');media.querySelectorAll('model-viewer,.at-view-status,.at-view-reset,.at-view-toggle').forEach(n=>n.remove());media.classList.remove('at-show-3d');const status=document.createElement('div');status.className='at-view-status';status.setAttribute('role','status');media.append(status);const exact=exactAssets[key];let src;try{src=exact||modelFile(model,category,finish)}catch(e){}if(!src){status.textContent='Product photo · 3D unavailable';return}if(!exact)state.url=src;status.textContent='Loading interactive preview…';
+loadLibrary().then(()=>{if(states.get(media)!==state)return;const viewer=document.createElement('model-viewer');viewer.setAttribute('alt',model.name+' interactive '+(exact?'3D model':'illustrative 3D preview'));viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');viewer.setAttribute('interaction-prompt','none');viewer.setAttribute('camera-orbit','25deg 75deg auto');viewer.setAttribute('shadow-intensity','.6');viewer.setAttribute('auto-rotate-delay','1500');const reset=document.createElement('button');reset.type='button';reset.className='at-view-reset';reset.textContent='Reset';reset.hidden=true;reset.onclick=()=>{viewer.cameraOrbit='25deg 75deg auto';viewer.fieldOfView='auto';viewer.jumpCameraToGoal()};const toggle=document.createElement('button');toggle.type='button';toggle.className='at-view-toggle';toggle.textContent='Photo';toggle.hidden=true;toggle.onclick=()=>{const show=media.classList.toggle('at-show-3d');toggle.textContent=show?'Photo':'3D';reset.hidden=!show;status.textContent=show?(exact?'3D model':'Illustrative 3D · not exact geometry')+' · Drag to rotate':'Product photograph'};function fallback(){clearTimeout(state.timer);if(states.get(media)!==state)return;viewer.remove();reset.remove();toggle.remove();media.classList.remove('at-show-3d');status.textContent='Product photo · 3D unavailable'}viewer.addEventListener('error',fallback);viewer.addEventListener('load',()=>{clearTimeout(state.timer);if(states.get(media)!==state)return;media.classList.add('at-show-3d');status.textContent=(exact?'3D model':'Illustrative 3D · not exact geometry')+' · Drag to rotate';reset.hidden=false;toggle.hidden=false},{once:true});media.append(viewer,reset,toggle);state.timer=setTimeout(fallback,25000);viewer.src=src}).catch(()=>{if(states.get(media)===state)status.textContent='Product photo · 3D viewer unavailable'})
+}
+window.ATViewer={update};
 })();
