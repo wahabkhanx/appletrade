@@ -39,3 +39,5 @@ Third-party geometry and adapted portions credited under [CC BY 4.0](https://cre
 - iPhone 13 mini: independent exterior geometry checked against [Apple product information](https://support.apple.com/en-us/108044); rear mark adapted from [kirigami318's iPhone 13](https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142) (CC BY 4.0). Display and finish illustrations are not official product renders.
 
 Apple’s trademarks are excluded from all third-party asset licensing.
+
+- iPhone Duo: independent exterior reconstructed in folded and unfolded poses from [Apple product information](https://www.apple.com/ae/iphone-duo/). Rear mark adapted from [kirigami318](https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142) (CC BY 4.0). Powered-off screens and illustrative finishes; official product photos are separate.

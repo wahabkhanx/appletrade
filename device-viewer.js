@@ -1696,6 +1696,36 @@ const assets = {
       "Green"
     ],
     "adaptedFinish": true
+  },
+  "duo": {
+    "url": "assets/iphone-3d/preview-duo-folded.glb",
+    "openUrl": "assets/iphone-3d/preview-duo-unfolded.glb",
+    "author": "AppleTrade.ae",
+    "source": "https://www.apple.com/ae/iphone-duo/",
+    "orientation": "0deg 0deg 0deg",
+    "startOrbit": "151deg 79deg auto",
+    "openOrbit": "12deg 80deg auto",
+    "previewNote": "independent preview",
+    "changes": "Separate folded and unfolded views, based on Apple device dimensions and exterior details. Illustrative finish and display.",
+    "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
+    "finishes": {
+      "Night Sky": {
+        "Duo frame": "#172031",
+        "Duo rear": "#242c38",
+        "Duo camera shelf": "#242e3a",
+        "Duo camera trim": "#152132",
+        "Duo rear mark": "#353e4b",
+        "Duo hinge": "#1d2838"
+      },
+      "Star White": {
+        "Duo frame": "#c6c9cb",
+        "Duo rear": "#eeece7",
+        "Duo camera shelf": "#e7e7e3",
+        "Duo camera trim": "#bfc7ce",
+        "Duo rear mark": "#c8c9c8",
+        "Duo hinge": "#c1c6cc"
+      }
+    }
   }
 };
 const states = new WeakMap();
@@ -1740,7 +1770,7 @@ function update(model, category, finish, photo = document.getElementById('select
   if (prior?.key === key && prior.photo === photo) return;
   if (prior?.timer) clearTimeout(prior.timer);
   const choice = getChoice(model, category, finish);
-  const state = { key, photo, device, wants3D: Boolean(choice && prior?.device === device && prior.wants3D), viewer: null };
+  const state = { key, photo, device, wants3D: Boolean(choice && prior?.device === device && prior.wants3D), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), viewer: null };
   states.set(host, state);
   host.classList.add('at-view-host');
   host.classList.remove('at-show-3d');
@@ -1758,7 +1788,22 @@ function update(model, category, finish, photo = document.getElementById('select
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'at-view-toggle'; toggle.setAttribute('aria-pressed','false');
   toggle.textContent = '3D view'; host.append(toggle); status.textContent = finish + ' product photo';
+  const fold = asset.openUrl ? document.createElement('button') : null;
+  if (fold) {
+    fold.type = 'button'; fold.className = 'at-view-toggle';
+    Object.assign(fold.style,{left:'auto',right:'12px',display:'none'});
+    fold.hidden = true; fold.style.display = 'none';
+    fold.addEventListener('click', () => {
+      if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
+      state.foldedOpen = !state.foldedOpen;
+      state.viewer.remove(); state.viewer = null;
+      host.classList.remove('at-show-3d'); fold.hidden = true; fold.style.display = 'none';
+      loadView(true);
+    });
+    host.append(fold);
+  }
   function show() {
+    if (fold) { fold.hidden = false; fold.style.display = ''; fold.textContent = state.foldedOpen ? 'Fold phone' : 'Unfold phone'; fold.setAttribute('aria-pressed',String(state.foldedOpen)); }
     host.classList.add('at-show-3d');
     toggle.disabled = false; toggle.textContent = 'Photo'; toggle.setAttribute('aria-pressed','true');
     status.replaceChildren(document.createTextNode(finish + (adapted ? ' · adapted finish · ' : ' · ') + (asset.previewNote ? asset.previewNote + ' · ' : '')),
@@ -1766,14 +1811,14 @@ function update(model, category, finish, photo = document.getElementById('select
     if (asset.changes) status.title = asset.changes + (adapted ? '; finish colours adapted by AppleTrade.ae' : '');
     else status.title = adapted ? 'Finish colours adapted by AppleTrade.ae' : '';
   }
-  function loadView() {
+  function loadView(resetOrbit = false) {
     state.wants3D = true; toggle.disabled = true;
     status.textContent = 'Loading ' + finish + ' 3D preview…'; status.title = '';
     let view;
     function fail() {
       clearTimeout(state.timer);
       if (states.get(host) !== state) return;
-      view?.remove(); state.viewer = null; state.wants3D = false;
+      view?.remove(); state.viewer = null; state.wants3D = false; if (fold) { fold.hidden = true; fold.style.display = 'none'; }
       host.classList.remove('at-show-3d'); toggle.disabled = false; toggle.textContent = 'Retry 3D';
       toggle.setAttribute('aria-pressed','false'); status.textContent = '3D unavailable · ' + finish + ' product photo';
     }
@@ -1784,9 +1829,9 @@ function update(model, category, finish, photo = document.getElementById('select
       view.setAttribute('camera-controls',''); view.setAttribute('touch-action','pan-y');
       view.setAttribute('interaction-prompt','none'); view.setAttribute('loading','eager');
       view.setAttribute('orientation', asset.orientation);
-      const orbit = previousOrbit;
+      const orbit = resetOrbit ? null : previousOrbit;
       view.setAttribute('camera-orbit', orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
-        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (asset.startOrbit || '35deg 75deg auto'));
+        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto')));
       view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
       function ready() {
         if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
@@ -1802,12 +1847,12 @@ function update(model, category, finish, photo = document.getElementById('select
         view.addEventListener('variant-applied', ready, { once:true });
         view.variantName = namedVariant;
       }, { once:true });
-      host.append(view); view.src = asset.url;
+      host.append(view); view.src = state.foldedOpen ? asset.openUrl : asset.url;
     }).catch(fail);
   }
   toggle.addEventListener('click', () => {
     if (host.classList.contains('at-show-3d')) {
-      state.wants3D = false; host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
+      state.wants3D = false; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
       toggle.setAttribute('aria-pressed','false'); status.textContent = finish + ' product photo'; status.title = '';
     } else if (state.viewer) {
       state.wants3D = true; show();
