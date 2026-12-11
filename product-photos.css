@@ -27,3 +27,5 @@
 @media(max-width:900px){.hero-photo{inset:205px 30px 18px}.card-photo{height:205px}.product-preview{grid-template-columns:1fr!important}.product-preview-media{min-height:300px}}
 @media(max-width:620px){.hero-photo{inset:200px 8px 12px;padding:0}.card-photo{height:215px}.product-preview{padding:18px!important;text-align:left!important}.product-preview-media{min-height:280px}.product-preview-specs{grid-template-columns:1fr 1fr}.product-photo-fallback{inset:12px}}
 
+
+.product-preview{background:#f5f5f7!important;color:#17171a!important;border:1px solid #e0e0e5!important}.product-preview-media{background:#fff!important;border-color:#e0e0e5}.product-preview-media img{max-height:280px;filter:drop-shadow(0 10px 15px #0002)}.product-preview-specs span{background:#fff;border-color:#ddd}.product-preview-specs b{color:#17171a}.product-preview-specs small,.product-preview p{color:#62626b!important}
