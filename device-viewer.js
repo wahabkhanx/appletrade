@@ -716,30 +716,6 @@ const assets = {
       }
     }
   },
-  "duo": {
-    "url": "assets/iphone-3d/iphone-duo-folded.glb",
-    "author": "Michael Walker",
-    "source": "https://github.com/mgwalkerjr95/iphone-duo-cad",
-    "orientation": "0deg 0deg 0deg",
-    "changes": "Folded exterior oriented upright and simplified for mobile",
-    "previewNote": "folded preview",
-    "finishes": {
-      "Night Sky": {
-        "mat_8": "#343943",
-        "mat_9": "#292e37",
-        "mat_12": "#20252c",
-        "mat_5": "#333a47",
-        "mat_11": "#50565f"
-      },
-      "Star White": {
-        "mat_8": "#e6e4e1",
-        "mat_9": "#c9cbd0",
-        "mat_12": "#a8adb6",
-        "mat_5": "#aeb4bf",
-        "mat_11": "#e1dfda"
-      }
-    }
-  },
   "11pro": {
     "url": "assets/iphone-3d/iphone-11-pro.glb",
     "author": "atomle",
