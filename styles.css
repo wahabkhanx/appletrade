@@ -66,3 +66,21 @@ html{max-width:100%;overflow-x:hidden}body{width:100%;max-width:100%;overflow-x:
 @media(max-width:900px){main.container{max-width:100vw;width:100%;overflow:hidden}.at-home .at-stage2{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}.at-home .at-picture{min-height:285px!important}.at-home .at-picture img{height:245px!important}.at-home .at-detail{padding:20px!important}.at-home .at-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.at-home .at-mainstage,.at-home .at-bottom{padding-inline:14px}.at-home .at-intro h1{font-size:clamp(40px,10vw,65px)}.at-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-in{max-width:100vw}.footer-grid{grid-template-columns:minmax(0,1fr)}}
 
 .at-view-toggle{position:absolute;top:8px;left:8px;z-index:4;border:1px solid #ddd;background:#fff;color:#17171a;border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer}.at-view-toggle[hidden]{display:none}.at-view-status{font-size:11px;line-height:1.35}.at-view-host.at-show-3d model-viewer{touch-action:pan-y}
+
+
+/* Keep the primary site navigation visible on phones and small tablets. */
+.nav-mobile-models,.nav-short-label{display:none}
+@media(max-width:900px){
+ .nav .nav-in{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:5px;column-gap:8px;height:auto;padding:6px clamp(8px,3vw,20px) 8px;align-items:center}
+ .nav .brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;min-height:42px}
+ .nav .nav-mobile-models{grid-column:2;grid-row:1;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding:0 5px;color:#303036;font-size:13px;font-weight:650;text-align:right;text-decoration:none}
+ .nav .nav-mobile-models[aria-current=page]{text-decoration:underline}
+ .nav .navlinks{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:static;width:100%;min-width:0;align-items:stretch;padding:0;border:0;background:transparent}
+ .nav .navlinks a{margin:0;display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:6px 2px;text-align:center;font-size:clamp(14px,3.9vw,17px);line-height:1.15;font-weight:700;color:#26262b;background:#f0f0f2;border:1px solid #e7e7eb;border-radius:10px;white-space:nowrap}
+ .nav .navlinks a.active{color:#fff;background:#17171a;border-color:#17171a}
+ .nav a:focus-visible{outline:2px solid #17171a;outline-offset:2px}
+ .nav .navlinks a[href="devices.html"],.nav .navlinks .demo-pill,.nav .nav-full-label,.nav .menu{display:none}
+ .nav .nav-short-label{display:inline}
+ .nav .navlinks .nav-cta:not(.demo-pill){grid-column:1/-1;color:#fff}
+}
+@media(max-width:350px){.nav .nav-mobile-models{font-size:11px}.nav .brand-wordmark{font-size:19px}}
