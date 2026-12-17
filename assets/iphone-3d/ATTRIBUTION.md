@@ -45,3 +45,7 @@ Apple’s trademarks are excluded from all third-party asset licensing.
 ## Connector detail update
 
 The `-detail.glb` files preserve the geometry and credits of the original preview listed above for each corresponding model. AppleTrade.ae added recessed connector detail to iPhone 12 Pro Max, 14, 14 Plus, 15, 15 Plus, 15 Pro, 16, 16 Pro, 17, 18 Pro, and 18 Pro Max. The 12 Pro Max also has adjusted body proportions, screen placement, and frame finish. Reference: [Apple device dimensional drawings](https://developer.apple.com/accessories/dimensional-drawings/). These are illustrative 3D previews, not Apple CAD files or colour samples.
+
+## Duo camera and connector follow-up
+
+The iPhone Duo folded and unfolded models share the revised rear camera shapes and a recessed USB-C connector on the cover-display half. Location reference: [Apple’s iPhone Duo User Guide](https://support.apple.com/en-ae/guide/iphone/iphde2xz6efm/ios); camera reference: [Apple UAE’s iPhone Duo overview](https://www.apple.com/ae/iphone-duo/#camera). The 13 mini, 16e and 17e retain their own finish and model geometry with new recessed sockets. Original credits above still apply.

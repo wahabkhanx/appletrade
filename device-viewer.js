@@ -1622,13 +1622,13 @@ const assets = {
     }
   },
   "16e": {
-    "url": "assets/iphone-3d/16e.glb",
+    "url": "assets/iphone-3d/16e-connector2.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "28deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; charging socket recessed into the frame",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1646,13 +1646,13 @@ const assets = {
     }
   },
   "17e": {
-    "url": "assets/iphone-3d/17e.glb",
+    "url": "assets/iphone-3d/17e-connector2.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "28deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; charging socket recessed into the frame",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1676,13 +1676,13 @@ const assets = {
     }
   },
   "13mini": {
-    "url": "assets/iphone-3d/preview-13-mini.glb",
+    "url": "assets/iphone-3d/13mini-connector2.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; charging socket recessed into the frame",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Midnight": {},
@@ -1702,22 +1702,22 @@ const assets = {
     "adaptedFinish": true
   },
   "duo": {
-    "url": "assets/iphone-3d/preview-duo-folded.glb",
-    "openUrl": "assets/iphone-3d/preview-duo-unfolded.glb",
+    "url": "assets/iphone-3d/duo-folded-camera-port.glb",
+    "openUrl": "assets/iphone-3d/duo-unfolded-camera-port.glb",
     "author": "AppleTrade.ae",
     "source": "https://www.apple.com/ae/iphone-duo/",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "openOrbit": "12deg 80deg auto",
     "previewNote": "independent preview",
-    "changes": "Separate folded and unfolded views, based on Apple device dimensions and exterior details. Illustrative finish and display.",
+    "changes": "Separate folded and unfolded views, based on Apple device dimensions and exterior details. Illustrative finish and display. Rear optical housings and camera plateau reshaped; USB-C rebuilt on the cover-display half.",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Night Sky": {
         "Duo frame": "#172031",
         "Duo rear": "#242c38",
-        "Duo camera shelf": "#242e3a",
-        "Duo camera trim": "#152132",
+        "Duo camera shelf": "#303a4b",
+        "Duo camera trim": "#4c596a",
         "Duo rear mark": "#353e4b",
         "Duo hinge": "#1d2838"
       },
@@ -1802,12 +1802,37 @@ function update(model, category, finish, photo = document.getElementById('select
       if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
       state.foldedOpen = !state.foldedOpen;
       state.viewer.remove(); state.viewer = null;
-      host.classList.remove('at-show-3d'); fold.hidden = true; fold.style.display = 'none';
+      host.classList.remove('at-show-3d'); ports.hidden = true; viewMode(false); fold.hidden = true; fold.style.display = 'none';
       loadView(true);
     });
     host.append(fold);
   }
+  const ports = document.createElement('button');
+  ports.type = 'button'; ports.className = 'at-view-reset';
+  ports.style.top = fold ? '58px' : '12px';
+  ports.style.right = '12px';
+  ports.textContent = 'Charging port';
+  ports.setAttribute('aria-label','Show charging port');
+  ports.setAttribute('aria-pressed','false');
+  ports.hidden = true;
+  host.append(ports);
+  let portView = false;
+  function viewMode(on) {
+    portView = on;
+    ports.textContent = on ? 'Reset view' : 'Charging port';
+    ports.setAttribute('aria-label', on ? 'Reset 3D view' : 'Show charging port');
+    ports.setAttribute('aria-pressed', String(on));
+  }
+  const pressOrbit = () => state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto');
+  ports.addEventListener('click', () => {
+    if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
+    viewMode(!portView);
+    state.viewer.setAttribute('camera-orbit', portView ? (state.foldedOpen ? '8deg 160deg auto' : '22deg 157deg auto') : pressOrbit());
+    state.viewer.jumpCameraToGoal?.();
+  });
   function show() {
+    ports.hidden = false;
+
     if (fold) { fold.hidden = false; fold.style.display = ''; fold.textContent = state.foldedOpen ? 'Fold phone' : 'Unfold phone'; fold.setAttribute('aria-pressed',String(state.foldedOpen)); }
     host.classList.add('at-show-3d');
     toggle.disabled = false; toggle.textContent = 'Photo'; toggle.setAttribute('aria-pressed','true');
@@ -1823,7 +1848,7 @@ function update(model, category, finish, photo = document.getElementById('select
     function fail() {
       clearTimeout(state.timer);
       if (states.get(host) !== state) return;
-      view?.remove(); state.viewer = null; state.wants3D = false; if (fold) { fold.hidden = true; fold.style.display = 'none'; }
+      view?.remove(); state.viewer = null; ports.hidden = true; viewMode(false); state.wants3D = false; if (fold) { fold.hidden = true; fold.style.display = 'none'; }
       host.classList.remove('at-show-3d'); toggle.disabled = false; toggle.textContent = 'Retry 3D';
       toggle.setAttribute('aria-pressed','false'); status.textContent = '3D unavailable · ' + finish + ' product photo';
     }
@@ -1837,6 +1862,7 @@ function update(model, category, finish, photo = document.getElementById('select
       const orbit = resetOrbit ? null : previousOrbit;
       view.setAttribute('camera-orbit', orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
         ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto')));
+      view.setAttribute('max-camera-orbit', 'Infinity 177deg Infinity');
       view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
       function ready() {
         if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
@@ -1857,7 +1883,7 @@ function update(model, category, finish, photo = document.getElementById('select
   }
   toggle.addEventListener('click', () => {
     if (host.classList.contains('at-show-3d')) {
-      state.wants3D = false; state.photoPreferred = true; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
+      state.wants3D = false; state.photoPreferred = true; ports.hidden = true; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
       toggle.setAttribute('aria-pressed','false'); status.textContent = finish + ' product photo'; status.title = '';
     } else if (state.viewer) {
       state.wants3D = true; state.photoPreferred = false; show();
