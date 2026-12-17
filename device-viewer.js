@@ -181,13 +181,13 @@ const assets = {
     }
   },
   "14": {
-    "url": "assets/iphone-3d/preview-14.glb",
+    "url": "assets/iphone-3d/14-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Midnight": {
@@ -235,13 +235,13 @@ const assets = {
     }
   },
   "15": {
-    "url": "assets/iphone-3d/preview-15.glb",
+    "url": "assets/iphone-3d/15-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -282,13 +282,13 @@ const assets = {
     }
   },
   "16": {
-    "url": "assets/iphone-3d/preview-16.glb",
+    "url": "assets/iphone-3d/16-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -329,13 +329,13 @@ const assets = {
     }
   },
   "17": {
-    "url": "assets/iphone-3d/preview-17.glb",
+    "url": "assets/iphone-3d/17-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1010,7 +1010,7 @@ const assets = {
     "changes": "Optimized for web"
   },
   "12promax": {
-    "url": "assets/iphone-3d/iphone-12-pro-max.glb",
+    "url": "assets/iphone-3d/12promax-detail.glb",
     "author": "Pattjjee",
     "source": "https://sketchfab.com/3d-models/iphone12-pro-max-aeaa332036754dcd8fc276415e9169b6",
     "orientation": "0deg 0deg 0deg",
@@ -1018,25 +1018,29 @@ const assets = {
       "Pacific Blue": {
         "Back_iPhone": "#3f6a81",
         "matallic_sides": "#304e62",
-        "Material.001": "#4e7a90"
+        "Material.001": "#4e7a90",
+        "material_0": "#304e62"
       },
       "Graphite": {
         "Back_iPhone": "#59595a",
         "matallic_sides": "#3e4043",
-        "Material.001": "#515054"
+        "Material.001": "#515054",
+        "material_0": "#3e4043"
       },
       "Silver": {
         "Back_iPhone": "#e3e1de",
         "matallic_sides": "#c3c7c8",
-        "Material.001": "#d7d8d8"
+        "Material.001": "#d7d8d8",
+        "material_0": "#c3c7c8"
       },
       "Gold": {
         "Back_iPhone": "#e5d3b5",
         "matallic_sides": "#b9a285",
-        "Material.001": "#d1b88f"
+        "Material.001": "#d1b88f",
+        "material_0": "#b9a285"
       }
     },
-    "changes": "Separated stray duplicate lens, added inactive screen and optimized for web"
+    "changes": "Separated stray duplicate lens, added inactive screen and optimized for web; Recessed charging port and web optimization; corrected enclosure proportions, screen placement and finish mapping"
   },
   "14pro": {
     "url": "assets/iphone-3d/iphone-14-pro.glb",
@@ -1357,13 +1361,13 @@ const assets = {
     "changes": "Separated and finished the original geometry, with an inactive display; optimized for web"
   },
   "14plus": {
-    "url": "assets/iphone-3d/preview-14-plus.glb",
+    "url": "assets/iphone-3d/14plus-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Midnight": {
@@ -1411,13 +1415,13 @@ const assets = {
     }
   },
   "15plus": {
-    "url": "assets/iphone-3d/preview-15-plus.glb",
+    "url": "assets/iphone-3d/15plus-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1458,13 +1462,13 @@ const assets = {
     }
   },
   "15pro": {
-    "url": "assets/iphone-3d/preview-15-pro.glb",
+    "url": "assets/iphone-3d/15pro-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black Titanium": {
@@ -1498,13 +1502,13 @@ const assets = {
     }
   },
   "16pro": {
-    "url": "assets/iphone-3d/preview-16-pro.glb",
+    "url": "assets/iphone-3d/16pro-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black Titanium": {
@@ -1538,13 +1542,13 @@ const assets = {
     }
   },
   "18pro": {
-    "url": "assets/iphone-3d/preview-18-pro.glb",
+    "url": "assets/iphone-3d/18pro-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1578,13 +1582,13 @@ const assets = {
     }
   },
   "18promax": {
-    "url": "assets/iphone-3d/preview-18-pro-max.glb",
+    "url": "assets/iphone-3d/18promax-detail.glb",
     "author": "AppleTrade.ae",
     "source": "https://support.apple.com/en-us/108044",
     "orientation": "0deg 0deg 0deg",
     "startOrbit": "151deg 79deg auto",
     "previewNote": "independent preview",
-    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes",
+    "changes": "Model-specific reconstruction checked against Apple’s product reference; illustrated display and finishes; Recessed charging port and web optimization",
     "componentSource": "https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142",
     "finishes": {
       "Black": {
@@ -1770,7 +1774,8 @@ function update(model, category, finish, photo = document.getElementById('select
   if (prior?.key === key && prior.photo === photo) return;
   if (prior?.timer) clearTimeout(prior.timer);
   const choice = getChoice(model, category, finish);
-  const state = { key, photo, device, wants3D: Boolean(choice && prior?.device === device && prior.wants3D), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), viewer: null };
+  const photoPreferred = prior?.photoPreferred ?? photo.id !== 'mainPhoto';
+  const state = { key, photo, device, photoPreferred, wants3D: Boolean(choice && !photoPreferred), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), viewer: null };
   states.set(host, state);
   host.classList.add('at-view-host');
   host.classList.remove('at-show-3d');
@@ -1812,7 +1817,7 @@ function update(model, category, finish, photo = document.getElementById('select
     else status.title = adapted ? 'Finish colours adapted by AppleTrade.ae' : '';
   }
   function loadView(resetOrbit = false) {
-    state.wants3D = true; toggle.disabled = true;
+    state.wants3D = true; state.photoPreferred = false; toggle.disabled = true;
     status.textContent = 'Loading ' + finish + ' 3D preview…'; status.title = '';
     let view;
     function fail() {
@@ -1852,10 +1857,10 @@ function update(model, category, finish, photo = document.getElementById('select
   }
   toggle.addEventListener('click', () => {
     if (host.classList.contains('at-show-3d')) {
-      state.wants3D = false; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
+      state.wants3D = false; state.photoPreferred = true; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
       toggle.setAttribute('aria-pressed','false'); status.textContent = finish + ' product photo'; status.title = '';
     } else if (state.viewer) {
-      state.wants3D = true; show();
+      state.wants3D = true; state.photoPreferred = false; show();
     } else loadView();
   });
   if (state.wants3D) loadView();

@@ -41,3 +41,7 @@ Third-party geometry and adapted portions credited under [CC BY 4.0](https://cre
 Apple’s trademarks are excluded from all third-party asset licensing.
 
 - iPhone Duo: independent exterior reconstructed in folded and unfolded poses from [Apple product information](https://www.apple.com/ae/iphone-duo/). Rear mark adapted from [kirigami318](https://sketchfab.com/3d-models/iphone-13-free-c9c0d15472fd4537aa904e290848f142) (CC BY 4.0). Powered-off screens and illustrative finishes; official product photos are separate.
+
+## Connector detail update
+
+The `-detail.glb` files preserve the geometry and credits of the original preview listed above for each corresponding model. AppleTrade.ae added recessed connector detail to iPhone 12 Pro Max, 14, 14 Plus, 15, 15 Plus, 15 Pro, 16, 16 Pro, 17, 18 Pro, and 18 Pro Max. The 12 Pro Max also has adjusted body proportions, screen placement, and frame finish. Reference: [Apple device dimensional drawings](https://developer.apple.com/accessories/dimensional-drawings/). These are illustrative 3D previews, not Apple CAD files or colour samples.
