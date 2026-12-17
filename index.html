@@ -17,11 +17,40 @@
 .at-home-phone img{display:block;width:100%;height:auto;min-width:0;object-fit:contain}
 .at-home-phone small{text-align:center;font-size:10px}
 @media(max-width:850px){.at-front .at-home-hero{grid-template-columns:minmax(0,1fr);gap:17px;padding:28px clamp(16px,5vw,36px) 27px}.at-home-copy{grid-row:1;width:100%;max-width:520px;margin:auto}.at-home-hero h1{font-size:clamp(36px,8vw,58px)}.at-home-hero p{max-width:52ch}.at-home-hero .at-family{margin-top:15px}.at-home-phone{width:100%;max-width:420px;margin:auto;border-radius:20px}.at-home-phone figcaption{font-size:14px}.at-home-person{width:100%;max-width:390px;justify-self:center}}
+
+.at-home-person .at-shirt-mark{width:21%;left:53%;top:67%;opacity:.88;transform:rotate(-2deg);mix-blend-mode:screen}
+.at-home-phone{display:flex;flex-direction:column;align-items:center;justify-content:center;background:transparent;border:0;border-radius:0;padding:0;overflow:visible}
+.at-home-phone figcaption{display:block;text-align:center;font-size:clamp(13px,1.15vw,17px);font-weight:650;margin-top:-3%}
+@media(max-width:850px){.at-front .at-home-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:9px;row-gap:14px}.at-home-hero .at-home-copy{grid-row:1;grid-column:1/-1;margin:0;max-width:none}.at-home-hero .at-home-person{grid-row:2;grid-column:1;align-self:center}.at-home-hero .at-home-phone{grid-row:2;grid-column:2;max-width:none;align-self:center}.at-home-hero .at-home-phone img{width:109%;max-width:none}.at-home-hero .at-home-phone figcaption{font-size:13px}.at-home-hero .at-home-phone{min-width:0}}
+
+@media(max-width:850px){
+.at-front .at-home-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.38fr) minmax(0,1fr);align-items:center;gap:clamp(4px,1.5vw,12px);padding:22px clamp(7px,2.5vw,18px) 21px;text-align:left}
+.at-home-hero .at-home-person{grid-row:1;grid-column:1;align-self:center;width:100%;max-width:none}
+.at-home-hero .at-home-copy{grid-row:1;grid-column:2;width:auto;max-width:none;margin:0;min-width:0}
+.at-home-hero .at-home-phone{grid-row:1;grid-column:3;align-self:center;min-width:0}
+.at-home-hero .at-home-phone img{width:128%;max-width:none}
+.at-home-hero .at-home-phone figcaption{font-size:clamp(9px,2.5vw,14px);margin-top:-7%}
+.at-home-hero .at-kicker{font-size:clamp(6px,1.7vw,11px);letter-spacing:.1em}
+.at-home-hero h1{font-size:clamp(15px,4vw,33px);margin:6px 0;letter-spacing:-.045em}
+.at-home-hero p{font-size:clamp(9px,2.25vw,16px);line-height:1.39;margin:5px 0}
+.at-home-hero .at-family{margin:7px 0 0;gap:3px}
+.at-home-hero .at-family button{font-size:clamp(8px,2vw,12px);padding:4px 6px;min-height:24px}
+.at-home-person .at-shirt-mark{width:24%;left:52%}
+.at-front .at-mainstage{padding-inline:9px}
+.at-front .at-stage2{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;border-radius:17px}
+.at-front .at-picture{min-height:180px}
+.at-front .at-picture img{height:clamp(120px,43vw,320px);max-width:92%}
+.at-front .at-detail{padding:12px;min-width:0}
+.at-front .at-detail h2{font-size:clamp(20px,5.8vw,36px);overflow-wrap:anywhere}
+.at-front .at-detail select{font-size:12px;padding:7px;max-width:100%}
+.at-front .at-detail .at-cta a{padding:8px 10px;font-size:12px}
+.at-front .at-zoom{bottom:6px;right:6px;padding:5px 8px;font-size:10px}
+}
 </style><script src="device-viewer.js?v=iphone-3d-4"></script><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"></head><body class="at-front"><script>
 shell('home','AppleTrade.ae — Explore. Upgrade. Trade.',`<main class="at-home"><section class="at-intro at-home-hero" aria-labelledby="at-home-title">
-  <div class="at-home-person"><img src="assets/home/wahab-crossed-arms.webp" alt="Illustrated portrait of Wahab wearing a black AppleTrade shirt and an Obsidian fitness band" width="1024" height="1024" fetchpriority="high"><img class="at-shirt-mark" src="appletrade-logo.svg" alt="" aria-hidden="true"></div>
+  <div class="at-home-person"><img src="assets/home/wahab-mid-shirt.webp" alt="Illustrated portrait of Wahab wearing a black AppleTrade shirt and an Obsidian fitness band" width="1024" height="1024" fetchpriority="high"><img class="at-shirt-mark" src="assets/home/shirt-print.svg" alt="" aria-hidden="true"></div>
   <div class="at-home-copy"><div class="at-kicker">AppleTrade.ae • UAE</div><h1 id="at-home-title">Explore. Upgrade.<br>Trade.</h1><p>Discover the Apple universe. Find your model, explore its finishes and see what your device could be worth.</p><div class="at-family" id="families"></div></div>
-  <figure class="at-home-phone"><figcaption><strong>iPhone Duo</strong><span>Star White</span></figcaption><img src="assets/home/duo-star-white-full.webp" alt="Full folded iPhone Duo in Star White, shown from the back" width="660" height="750"><small>Illustrative 3D render</small></figure>
+  <figure class="at-home-phone"><img src="assets/home/duo-star-white-full.webp" alt="Illustrative 3D render of the full folded iPhone Duo in Star White, shown from the back" width="660" height="750"><figcaption>Apple Duo</figcaption></figure>
 </section><section class="at-mainstage" id="showroom"><div class="at-stage2"><div class="at-picture" id="picture"><img id="mainPhoto" alt="Selected product"><button type="button" class="at-zoom" id="zoom">Zoom +</button></div><div class="at-detail"><div class="at-kicker" id="familyLabel"></div><h2 id="modelName"></h2><p id="spec"></p><label for="modelSelect">Choose your model</label><select id="modelSelect"></select><label>Finish</label><div class="at-finish" id="finishes"></div><label for="storageSelect">Storage / connectivity</label><select id="storageSelect"></select><div class="at-price" id="estimate"></div><div class="at-note2">Illustrative starting used-device valuation. Final value depends on condition and inspection.</div><div class="at-cta"><a id="sellLink" href="sell.html">Sell estimate ↗</a><a id="tradeLink" href="trade.html">Trade-in estimate ↗</a></div></div></div><div class="at-navrow"><div><strong>Explore the collection</strong><div class="at-note2">Swipe to browse every model • interactive photo preview</div></div><div><button type="button" class="at-arrow" id="prev" aria-label="Previous model">←</button> <button type="button" class="at-arrow" id="next" aria-label="Next model">→</button></div></div><div class="at-rail" id="rail"></div></section><section class="at-bottom"><div class="at-kicker">More ways to explore</div><h2>Everything Apple.</h2><div class="at-grid"><a class="at-block" href="devices.html"><h3>All models</h3><p>Explore specifications and valuation references.</p><span>View directory ↗</span></a><a class="at-block" href="contact.html"><h3>AirPods & audio</h3><p>AirPods, AirPods Pro, AirPods Max and HomePod.</p><span>Catalogue enquiry ↗</span></a><a class="at-block" href="contact.html"><h3>Mac desktops</h3><p>iMac, Mac mini, Mac Studio and Mac Pro.</p><span>Catalogue enquiry ↗</span></a><a class="at-block" href="contact.html"><h3>Accessories</h3><p>Apple Pencil, AirTag, keyboards, cases and chargers.</p><span>Catalogue enquiry ↗</span></a><a class="at-block" href="contact.html"><h3>Apple TV & Vision</h3><p>Explore other Apple product families.</p><span>Catalogue enquiry ↗</span></a><a class="at-block" href="trade.html"><h3>Trade-in</h3><p>Preview an estimate for your current device.</p><span>Start demo ↗</span></a></div><p class="at-note2">Additional categories are enquiries only; no stock or sale prices are represented.</p></section></main>`);
 const atHomeWordmark=document.querySelector('.brand-wordmark');if(atHomeWordmark)atHomeWordmark.textContent='appletrade.ae';
 (function(){const $=id=>document.getElementById(id);let cat='iphone',idx=0,finish=0,zoom=1;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const current=()=>CATALOG[cat].models[idx];const opts=(node,items)=>node.replaceChildren(...items.map((x,i)=>new Option(x,i)));
