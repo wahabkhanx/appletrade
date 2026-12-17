@@ -1775,7 +1775,7 @@ function update(model, category, finish, photo = document.getElementById('select
   if (prior?.timer) clearTimeout(prior.timer);
   const choice = getChoice(model, category, finish);
   const photoPreferred = prior?.photoPreferred ?? photo.id !== 'mainPhoto';
-  const state = { key, photo, device, photoPreferred, wants3D: Boolean(choice && !photoPreferred), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), viewer: null };
+  const state = { key, photo, device, photoPreferred, wants3D: Boolean(choice && !photoPreferred), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), portView: Boolean(choice && prior?.device === device && prior.portView), viewer: null };
   states.set(host, state);
   host.classList.add('at-view-host');
   host.classList.remove('at-show-3d');
@@ -1816,18 +1816,19 @@ function update(model, category, finish, photo = document.getElementById('select
   ports.setAttribute('aria-pressed','false');
   ports.hidden = true;
   host.append(ports);
-  let portView = false;
   function viewMode(on) {
-    portView = on;
+    state.portView = on;
     ports.textContent = on ? 'Reset view' : 'Charging port';
     ports.setAttribute('aria-label', on ? 'Reset 3D view' : 'Show charging port');
     ports.setAttribute('aria-pressed', String(on));
   }
+  viewMode(state.portView);
+  const chargingOrbit = () => state.foldedOpen ? '8deg 160deg auto' : '22deg 157deg auto';
   const pressOrbit = () => state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto');
   ports.addEventListener('click', () => {
     if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
-    viewMode(!portView);
-    state.viewer.setAttribute('camera-orbit', portView ? (state.foldedOpen ? '8deg 160deg auto' : '22deg 157deg auto') : pressOrbit());
+    viewMode(!state.portView);
+    state.viewer.setAttribute('camera-orbit', state.portView ? chargingOrbit() : pressOrbit());
     state.viewer.jumpCameraToGoal?.();
   });
   function show() {
@@ -1860,7 +1861,7 @@ function update(model, category, finish, photo = document.getElementById('select
       view.setAttribute('interaction-prompt','none'); view.setAttribute('loading','eager');
       view.setAttribute('orientation', asset.orientation);
       const orbit = resetOrbit ? null : previousOrbit;
-      view.setAttribute('camera-orbit', orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
+      view.setAttribute('camera-orbit', state.portView ? chargingOrbit() : orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
         ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto')));
       view.setAttribute('max-camera-orbit', 'Infinity 177deg Infinity');
       view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
