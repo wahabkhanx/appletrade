@@ -1301,24 +1301,28 @@ const assets = {
     "orientation": "0deg 0deg 0deg",
     "finishes": {
       "Space Gray": {
+        "Material.009": "#515255",
         "Material.011": "#505052",
         "Material.008": "#3e4044",
         "Material.001": "#393b3d",
         "Material.013": "#393b3d"
       },
       "Silver": {
+        "Material.009": "#e5e6e4",
         "Material.011": "#e1e2e1",
         "Material.008": "#c5c7c7",
         "Material.001": "#edecea",
         "Material.013": "#edecea"
       },
       "Gold": {
+        "Material.009": "#dfc0a6",
         "Material.011": "#d4b89f",
         "Material.008": "#af9379",
         "Material.001": "#e1c7af",
         "Material.013": "#e1c7af"
       },
       "Midnight Green": {
+        "Material.009": "#5f776b",
         "Material.011": "#667b6d",
         "Material.008": "#405648",
         "Material.001": "#738779",
@@ -1838,7 +1842,16 @@ style.textContent=`
 .at-front #picture.studio{min-height:clamp(515px,46vw,660px)!important}
 .studio.at-view-host model-viewer{inset:44px 0 auto;height:calc(100% - 142px);background:transparent;--progress-bar-color:#23242a;--progress-bar-height:0px;--poster-color:transparent;outline-offset:-3px}
 .studio .at-view-status{background:none;bottom:4px;padding:4px 10px;font-size:10px;color:#575b65;line-height:1.35}
-.studio .at-view-status a{color:inherit;text-decoration:underline}
+
+.studio .at-view-status{display:flex;justify-content:center;align-items:center;gap:9px;min-height:36px;padding:0 6px;font:500 12px/1.25 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.studio .at-view-status button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:9px 3px}
+.at-credits{border:0;border-radius:23px;padding:25px;width:min(385px,90vw);box-sizing:border-box;background:white;color:#26272a;text-align:left;font:14px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.at-credits::backdrop{background:#0f111882;backdrop-filter:blur(4px)}
+.at-credits h2{font-size:21px;margin:0 0 12px}
+.at-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.at-credits p{color:#51535c;font:inherit;margin:10px 0}
+.at-credits button{cursor:pointer;padding:10px 19px;background:#191a1f;color:white;border:0;border-radius:22px;margin-top:8px;font:inherit}
+
 .studio button.at-view-toggle,.studio .bar3 button{appearance:none;cursor:pointer;font:550 13px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.15px;color:#24252a;border:0;border-radius:40px;background:transparent;min-height:36px;padding:0 13px}
 .studio button.at-view-toggle{top:12px;left:12px;background:#fff;box-shadow:0 1px 5px #12203a13}
 .studio .bar3{position:absolute;bottom:46px;display:flex;justify-content:center;align-items:center;left:50%;transform:translateX(-50%);background:#ffffffed;border-radius:32px;box-shadow:0 4px 16px #16213e10,inset 0 0 0 1px #0001;padding:4px;white-space:nowrap;z-index:3}
@@ -1902,9 +1915,24 @@ function update(model,category,finish,photo=document.getElementById('selectedPro
   function show(){
     s.preferPhoto=false;toggle.disabled=false;toggle.textContent='Photo';host.classList.add('at-show-3d');bar.hidden=false;
     if(fold){fold.hidden=false;fold.textContent=s.open?'Fold':'Unfold'}
-    status.replaceChildren(finish+(model.id==='se2'?' · Adapted SE 2022 exterior · ':' · 3D illustration · '),attributionLink(asset.source,asset.author),' · ',
-      ...(asset.componentSource?[attributionLink(asset.componentSource,'mark: kirigami318'),' · ']:[]),attributionLink(license,'CC BY 4.0'));
-    status.title=[asset.changes,'Lighting and finishes adapted for AppleTrade.ae',asset.componentSource?'Camera detailing adapted':''].filter(Boolean).join('. ');
+    status.replaceChildren(finish+' · ');
+    const credit=button(status,'3D credits',()=>{
+      const modal=document.createElement('dialog');
+      modal.className='at-credits';modal.setAttribute('aria-label','3D credits for '+model.name);
+      const title=document.createElement('h2');title.textContent=model.name;modal.append(title);
+      function line(...parts){const p=document.createElement('p');p.append(...parts);modal.append(p)}
+      line('3D illustration · ',finish);
+      line('Source · ',attributionLink(asset.source,asset.author));
+      if(asset.componentSource)line('Logo geometry · ',attributionLink(asset.componentSource,'kirigami318'));
+      line('Licence · ',attributionLink(license,'CC BY 4.0'));
+      if(asset.changes)line(asset.changes);
+      line('AppleTrade.ae adapted the lighting and finishes. Colours and details are illustrative.');
+      if(/(-detail|duo-.*)\.glb$/.test(asset.url)&&model.id!=='12promax')line('Additional lens details by AppleTrade.ae.');
+      button(modal,'Close',()=>modal.close());
+      modal.addEventListener('close',()=>modal.remove(),{once:true});
+      document.body.append(modal);modal.showModal();
+    });
+    credit.setAttribute('aria-haspopup','dialog');
   }
   async function load(){
     s.cancel();const ticket=serial;hide();v?.remove();v=null;toggle.disabled=true;toggle.textContent='Loading 3D…';
@@ -1928,6 +1956,16 @@ function update(model,category,finish,photo=document.getElementById('selectedPro
         if(ticket!==serial||done)return;
         try{
           applyFinish(v,materials);
+          // The back and the polished band use separate materials on this mesh.
+          if(model.id==='11promax'){
+            for(const mat of v.model.materials){
+              const rear=mat.name==='Material.009';
+              if(!rear&&mat.name!=='Material.008')continue;
+              const surface=mat.pbrMetallicRoughness;
+              surface.setMetallicFactor(rear ? .13:.69);
+              surface.setRoughnessFactor(rear ? .46:.2);
+            }
+          }
           for(const mat of v.model.materials){
             if(!/^(Case rails|Duo frame|Duo hinge|Duo camera trim|Lens outer trim|Anodized_aluminum|Duo rear|Rear glass|Frosted_glass|Lens sapphire)$/i.test(mat.name))continue;
             const p=mat.pbrMetallicRoughness;
