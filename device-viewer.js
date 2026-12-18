@@ -380,7 +380,7 @@ const assets = {
     "author": "Ranguel",
     "source": "https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec",
     "changes": null,
-    "orientation": "0deg 180deg 0deg",
+    "orientation": "0deg 0deg 0deg",
     "finishes": {
       "Deep Blue": {
         "Anodized_aluminum": "#333e58",
@@ -402,7 +402,7 @@ const assets = {
     "author": "MajdyModels (MG990)",
     "source": "https://sketchfab.com/3d-models/iphone-17-pro-max-87fc1df741384124a8ce0226d2b2058d",
     "changes": "GLB optimized upstream",
-    "orientation": "0deg 90deg 0deg",
+    "orientation": "0deg 0deg -90deg",
     "finishes": {
       "Deep Blue": {
         "basecolor.001": "#34415b",
@@ -819,7 +819,7 @@ const assets = {
     "url": "assets/iphone-3d/iphone-16-pro-max.glb",
     "author": "MajdyModels (MG990)",
     "source": "https://sketchfab.com/3d-models/iphone-16-pro-max-41a071ae12794b668502f58d1e0fd1a3",
-    "orientation": "0deg 90deg 0deg",
+    "orientation": "0deg 0deg -90deg",
     "changes": "Converted to GLB and optimized for the web",
     "finishes": {
       "Desert Titanium": {},
@@ -844,7 +844,7 @@ const assets = {
     "url": "assets/iphone-3d/iphone-air.glb",
     "author": "Ranguel",
     "source": "https://sketchfab.com/3d-models/iphone-air-055022b853aa4c6cb25cc6979178e719",
-    "orientation": "0deg 90deg 0deg",
+    "orientation": "0deg 0deg -90deg",
     "changes": "Converted to GLB and optimized for the web",
     "finishes": {
       "Sky Blue": {},
@@ -1732,6 +1732,12 @@ const assets = {
     }
   }
 };
+// The 2020 SE shares the exterior layout of the 2022 SE. Preview only.
+assets.se2={...assets.se3,changes:'SE 2020 exterior adapted from SE 2022. Illustrative finishes.',finishes:{
+  Black:{'Material.001':'#202125','AppleTrade outer trim':'#34353a','Material.014':'#202125'},
+  White:{'Material.001':'#f5f5f3','AppleTrade outer trim':'#ceced0','Material.014':'#f5f5f3'},
+  'Product Red':assets.se3.finishes['Product Red']
+}};
 const states = new WeakMap();
 let library;
 function loadLibrary() {
@@ -1767,130 +1773,182 @@ function attributionLink(url, label) {
   a.href = url; a.textContent = label; a.target = '_blank'; a.rel = 'noopener noreferrer';
   return a;
 }
-function update(model, category, finish, photo = document.getElementById('selectedProductImage')) {
-  if (!photo) return;
-  const host = photo.parentElement, device = category + '/' + model.id, key = device + '/' + finish;
-  const prior = states.get(host);
-  if (prior?.key === key && prior.photo === photo) return;
-  if (prior?.timer) clearTimeout(prior.timer);
-  const choice = getChoice(model, category, finish);
-  const photoPreferred = prior?.photoPreferred ?? photo.id !== 'mainPhoto';
-  const state = { key, photo, device, photoPreferred, wants3D: Boolean(choice && !photoPreferred), foldedOpen: Boolean(choice?.asset.openUrl && prior?.device === device && prior.foldedOpen), portView: Boolean(choice && prior?.device === device && prior.portView), viewer: null };
-  states.set(host, state);
-  host.classList.add('at-view-host');
-  host.classList.remove('at-show-3d');
-  host.querySelectorAll('model-viewer,.at-view-status,.at-view-reset,.at-view-toggle').forEach(node => node.remove());
-  const status = document.createElement('div');
-  status.className = 'at-view-status'; status.setAttribute('aria-live','polite'); host.append(status);
-  if (!choice) {
-    status.textContent = category === 'iphone' ? 'Product photo · no 3D for this finish' : 'Product photo';
-    return;
-  }
-  const { asset, materials } = choice;
-  const adapted = asset.adaptedFinish || Object.keys(materials).length !== 0;
-  const namedVariant = asset.nativeVariants?.includes(finish) ? finish : null;
-  const previousOrbit = prior?.device === device ? prior.viewer?.getCameraOrbit?.() : null;
-  const toggle = document.createElement('button');
-  toggle.type = 'button'; toggle.className = 'at-view-toggle'; toggle.setAttribute('aria-pressed','false');
-  toggle.textContent = '3D view'; host.append(toggle); status.textContent = finish + ' product photo';
-  const fold = asset.openUrl ? document.createElement('button') : null;
-  if (fold) {
-    fold.type = 'button'; fold.className = 'at-view-toggle';
-    Object.assign(fold.style,{left:'auto',right:'12px',display:'none'});
-    fold.hidden = true; fold.style.display = 'none';
-    fold.addEventListener('click', () => {
-      if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
-      state.foldedOpen = !state.foldedOpen;
-      state.viewer.remove(); state.viewer = null;
-      host.classList.remove('at-show-3d'); ports.hidden = true; viewMode(false); fold.hidden = true; fold.style.display = 'none';
-      loadView(true);
+// Layer optical coatings, aperture and reflections in each rear pupil's local space.
+// Reuse the source mesh and compressed buffers, including for the hinged Duo.
+function optics(buffer) {
+  const bytes=new DataView(buffer), length=bytes.getUint32(12,true);
+  const g=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,length)));
+  if(g.materials.some(m=>m.name==='Duo rear'))displayArt(g);
+  const layers=[
+    [1.08,0,0,[.068,.103,.145],.78,.22],
+    [1.015,0,0,[.004,.008,.016],.23,.16],
+    [.78,0,0,[.022,.048,.086],.46,.13],
+    [.72,0,0,[.009,.019,.045],.32,.18],
+    [.5,0,0,[.001,.002,.006],.15,.14],
+    [.135,.26,-.34,[.092,.166,.28],.42,.09],
+    [.047,.35,-.36,[.42,.62,.85],.25,.1],
+    [.07,-.31,.25,[.055,.066,.14],.35,.14]
+  ];
+  const ids=layers.map(([,,,rgb,metallicFactor,roughnessFactor],i)=>g.materials.push({
+    name:'Optic layer '+i,pbrMetallicRoughness:{baseColorFactor:[...rgb,1],metallicFactor,roughnessFactor}
+  })-1);
+  g.nodes.slice().forEach(node=>{
+    const src=g.meshes[node.mesh],p=src?.primitives[0];
+    if(!p || g.materials[p.material]?.name!=='Lens centre')return;
+    const {min,max}=g.accessors[p.attributes.POSITION],center=min.map((v,i)=>(v+max[i])/2),r=(max[0]-min[0])/2;
+    node.children ||= [];
+    layers.forEach(([scale,x,z],i)=>{
+      const mesh=g.meshes.push({primitives:[{...p,material:ids[i]}]})-1;
+      const translation=[center[0]*(1-scale)+x*r,min[1]-r*(.006+i*.004)-center[1]*.12,center[2]*(1-scale)+z*r];
+      node.children.push(g.nodes.push({mesh,translation,scale:[scale,.12,scale]})-1);
     });
-    host.append(fold);
-  }
-  const ports = document.createElement('button');
-  ports.type = 'button'; ports.className = 'at-view-reset';
-  ports.style.top = fold ? '58px' : '12px';
-  ports.style.right = '12px';
-  ports.textContent = 'Charging port';
-  ports.setAttribute('aria-label','Show charging port');
-  ports.setAttribute('aria-pressed','false');
-  ports.hidden = true;
-  host.append(ports);
-  function viewMode(on) {
-    state.portView = on;
-    ports.textContent = on ? 'Reset view' : 'Charging port';
-    ports.setAttribute('aria-label', on ? 'Reset 3D view' : 'Show charging port');
-    ports.setAttribute('aria-pressed', String(on));
-  }
-  viewMode(state.portView);
-  const chargingOrbit = () => state.foldedOpen ? '8deg 160deg auto' : '22deg 157deg auto';
-  const pressOrbit = () => state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto');
-  ports.addEventListener('click', () => {
-    if (!state.viewer || !state.wants3D || states.get(host) !== state) return;
-    viewMode(!state.portView);
-    state.viewer.setAttribute('camera-orbit', state.portView ? chargingOrbit() : pressOrbit());
-    state.viewer.jumpCameraToGoal?.();
   });
-  function show() {
-    ports.hidden = false;
-
-    if (fold) { fold.hidden = false; fold.style.display = ''; fold.textContent = state.foldedOpen ? 'Fold phone' : 'Unfold phone'; fold.setAttribute('aria-pressed',String(state.foldedOpen)); }
-    host.classList.add('at-show-3d');
-    toggle.disabled = false; toggle.textContent = 'Photo'; toggle.setAttribute('aria-pressed','true');
-    status.replaceChildren(document.createTextNode(finish + (adapted ? ' · adapted finish · ' : ' · ') + (asset.previewNote ? asset.previewNote + ' · ' : '')),
-      attributionLink(asset.source, asset.author), ...(asset.componentSource ? [document.createTextNode(' · '), attributionLink(asset.componentSource, 'mark: kirigami318, CC BY 4.0')] : [document.createTextNode(' · '), attributionLink(license, 'CC BY 4.0')]));
-    if (asset.changes) status.title = asset.changes + (adapted ? '; finish colours adapted by AppleTrade.ae' : '');
-    else status.title = adapted ? 'Finish colours adapted by AppleTrade.ae' : '';
-  }
-  function loadView(resetOrbit = false) {
-    state.wants3D = true; state.photoPreferred = false; toggle.disabled = true;
-    status.textContent = 'Loading ' + finish + ' 3D preview…'; status.title = '';
-    let view;
-    function fail() {
-      clearTimeout(state.timer);
-      if (states.get(host) !== state) return;
-      view?.remove(); state.viewer = null; ports.hidden = true; viewMode(false); state.wants3D = false; if (fold) { fold.hidden = true; fold.style.display = 'none'; }
-      host.classList.remove('at-show-3d'); toggle.disabled = false; toggle.textContent = 'Retry 3D';
-      toggle.setAttribute('aria-pressed','false'); status.textContent = '3D unavailable · ' + finish + ' product photo';
-    }
-    state.timer = setTimeout(fail, 45000);
-    loadLibrary().then(() => {
-      if (states.get(host) !== state || !state.wants3D) return;
-      view = document.createElement('model-viewer');
-      view.setAttribute('camera-controls',''); view.setAttribute('touch-action','pan-y');
-      view.setAttribute('interaction-prompt','none'); view.setAttribute('loading','eager');
-      view.setAttribute('orientation', asset.orientation);
-      const orbit = resetOrbit ? null : previousOrbit;
-      view.setAttribute('camera-orbit', state.portView ? chargingOrbit() : orbit && [orbit.theta, orbit.phi, orbit.radius].every(Number.isFinite)
-        ? orbit.theta + 'rad ' + orbit.phi + 'rad ' + orbit.radius + 'm' : (state.foldedOpen ? asset.openOrbit : (asset.startOrbit || '35deg 75deg auto')));
-      view.setAttribute('max-camera-orbit', 'Infinity 177deg Infinity');
-      view.setAttribute('alt', model.name + ' in ' + finish + ', independent 3D preview');
-      function ready() {
-        if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
-        clearTimeout(state.timer);
-        try { applyFinish(view, materials); } catch (_) { fail(); return; }
-        state.viewer = view; show();
-      }
-      view.addEventListener('error', fail, { once:true });
-      view.addEventListener('load', () => {
-        if (states.get(host) !== state || !state.wants3D || !view.isConnected) return;
-        if (!namedVariant) { ready(); return; }
-        if (!view.availableVariants?.includes(namedVariant)) { fail(); return; }
-        view.addEventListener('variant-applied', ready, { once:true });
-        view.variantName = namedVariant;
-      }, { once:true });
-      host.append(view); view.src = state.foldedOpen ? asset.openUrl : asset.url;
-    }).catch(fail);
-  }
-  toggle.addEventListener('click', () => {
-    if (host.classList.contains('at-show-3d')) {
-      state.wants3D = false; state.photoPreferred = true; ports.hidden = true; if(fold) { fold.hidden = true; fold.style.display = 'none'; } host.classList.remove('at-show-3d'); toggle.textContent = '3D view';
-      toggle.setAttribute('aria-pressed','false'); status.textContent = finish + ' product photo'; status.title = '';
-    } else if (state.viewer) {
-      state.wants3D = true; state.photoPreferred = false; show();
-    } else loadView();
-  });
-  if (state.wants3D) loadView();
+  const json=new TextEncoder().encode(JSON.stringify(g)),size=(json.length+3)&~3;
+  const head=new Uint8Array(20+size);head.fill(32);head.set(new Uint8Array(buffer,0,20));head.set(json,20);
+  const header=new DataView(head.buffer);header.setUint32(8,buffer.byteLength+size-length,true);header.setUint32(12,size,true);
+  return URL.createObjectURL(new Blob([head,new Uint8Array(buffer,20+length)],{type:'model/gltf-binary'}));
 }
-window.ATViewer = { update, hasFinish: (model, category, finish) => Boolean(getChoice(model, category, finish)) };
+const previews=new Map();
+async function source(url){
+  if(url.includes('12promax')||!/(-detail|duo-.*)\.glb$/.test(url))return url;
+  if(!previews.has(url))previews.set(url,fetch(url).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(optics).catch(()=>{previews.delete(url);return url}));
+  return previews.get(url);
+}
+function displayArt(g){
+  for(const n of g.nodes)if(n.name?.includes('OLED')){n.translation??=[0,0,0];n.translation[1]+=n.name==='Cover OLED'?-.045:.045}
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=768;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#060e22';ctx.fillRect(0,0,768,768);
+  for(const [x,y,r,rotation,color] of [[80,120,650,.64,'#688ee1'],[710,700,600,.64,'#4363ab'],[440,440,505,-.65,'#659aba'],[330,330,440,-.65,'#a9daff']]){
+    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(1,.6);
+    const grad=ctx.createRadialGradient(0,0,0,0,0,r);
+    for(const [t,c] of [[0,'#080f22'],[.66,'#0c1c39'],[.91,'#284e86'],[.992,color],[1,'#d3edff']])grad.addColorStop(t,c);
+    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  const source=(g.images??=[]).push({uri:canvas.toDataURL('image/jpeg',.91)})-1;
+  const index=(g.textures??=[]).push({source})-1;
+  for(const mat of g.materials)if(/display art/i.test(mat.name)){
+    mat.emissiveTexture={index};mat.emissiveFactor=[.93,.93,.93];
+    mat.pbrMetallicRoughness.roughnessFactor=.34;
+  }
+}
+const style=document.createElement('style');
+style.textContent=`
+.at-view-host.studio{isolation:isolate;min-height:455px!important;background:radial-gradient(ellipse at 54% 39%,#fff 8%,#f1f2f5 69%,#e5e7eb)!important}
+.at-front #picture.studio{min-height:clamp(515px,46vw,660px)!important}
+.studio.at-view-host model-viewer{inset:44px 0 auto;height:calc(100% - 142px);background:transparent;--progress-bar-color:#23242a;--progress-bar-height:0px;--poster-color:transparent;outline-offset:-3px}
+.studio .at-view-status{background:none;bottom:4px;padding:4px 10px;font-size:10px;color:#575b65;line-height:1.35}
+.studio .at-view-status a{color:inherit;text-decoration:underline}
+.studio button.at-view-toggle,.studio .bar3 button{appearance:none;cursor:pointer;font:550 13px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.15px;color:#24252a;border:0;border-radius:40px;background:transparent;min-height:36px;padding:0 13px}
+.studio button.at-view-toggle{top:12px;left:12px;background:#fff;box-shadow:0 1px 5px #12203a13}
+.studio .bar3{position:absolute;bottom:46px;display:flex;justify-content:center;align-items:center;left:50%;transform:translateX(-50%);background:#ffffffed;border-radius:32px;box-shadow:0 4px 16px #16213e10,inset 0 0 0 1px #0001;padding:4px;white-space:nowrap;z-index:3}
+.studio .bar3 button:hover,.studio button.at-view-toggle:hover{background:#e8e9ed}
+.studio .bar3 button[aria-pressed=true]{background:#17181b;color:white}
+.studio .bar3[hidden],.studio .at-view-toggle[hidden]{display:none!important}
+.studio .bar3 button:focus-visible,.studio .at-view-toggle:focus-visible{outline:2px solid #2875e8}
+.studio{container-type:inline-size}
+@container (max-width:390px){.studio .bar3 button{font-size:12px;padding:0 9px}}
+@container (max-width:290px){.studio .bar3 button{font-size:11px;padding:0 5px}}
+@media(max-width:760px){
+.at-front .at-stage2:has(.studio){grid-template-columns:minmax(0,1fr)!important}
+.at-front #picture.studio{min-height:clamp(450px,65svh,555px)!important}
+.at-front .at-stage2:has(.studio) .at-detail{padding:20px}
+.at-front .at-stage2:has(.studio) select{font-size:16px;padding:11px}
+}
+`;
+document.head.append(style);
+const frontFacing=new Set(['air','16plus','12','12pro','12mini','13','se3','se2']);
+function update(model,category,finish,photo=document.getElementById('selectedProductImage')){
+  if(!photo)return;
+  const host=photo.parentElement,device=category+'/'+model.id,key=device+'/'+finish,prior=states.get(host);
+  if(prior?.key===key&&prior.photo===photo)return;
+  prior?.cancel();
+  const choice=getChoice(model,category,finish),same=prior?.device===device;
+  const s={key,device,photo,preferPhoto:prior?.preferPhoto??(photo.id!=='mainPhoto'),open:same&&prior.open,mode:same?prior.mode:'Orbit'};
+  let timer,serial=0,v;
+  s.cancel=()=>{serial++;clearTimeout(timer)};
+  states.set(host,s);
+  host.classList.remove('at-show-3d');host.classList.add('at-view-host');host.classList.toggle('studio',!!choice);
+  host.querySelectorAll('model-viewer,.at-view-status,.at-view-toggle,.bar3').forEach(n=>n.remove());
+  const status=document.createElement('div');status.className='at-view-status';status.setAttribute('aria-live','polite');host.append(status);
+  status.textContent=model.id==='se2'?'iPhone SE (2020) · All finishes':finish+' · Product photo';
+  if(!choice)return;
+  const {asset,materials}=choice;
+  function button(parent,label,action){
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b;
+  }
+  const toggle=button(host,'3D view',()=>{if(host.classList.contains('at-show-3d')){s.preferPhoto=true;hide()}else if(v?.loaded)show();else load()});
+  toggle.className='at-view-toggle';
+  const fold=asset.openUrl?button(host,'Unfold',()=>{s.open=!s.open;s.mode='Orbit';load()}):null;
+  if(fold){fold.className='at-view-toggle';fold.style.cssText='left:auto;right:12px';fold.hidden=true}
+  const bar=document.createElement('div');bar.className='bar3';bar.hidden=true;bar.setAttribute('role','group');bar.setAttribute('aria-label','3D viewing angle');host.append(bar);
+  const modes=['Orbit','Front','Back','Camera','Port'];
+  const buttons=modes.map(m=>button(bar,m,()=>{s.mode=m;pose()}));
+  buttons[0].title='Reset view and drag to rotate';buttons[4].title='Charging port';
+  function pose(){
+    const mode=s.mode,back=frontFacing.has(model.id)||parseInt(asset.startOrbit)===151?180:0;
+    const front=180-back,angle=back?155:25;
+    const orbit={Orbit:s.open?asset.openOrbit:angle+'deg 80deg auto',Front:front+'deg 90deg auto',Back:back+'deg 90deg auto',Camera:(back?168:12)+'deg 79deg auto',Port:'10deg 166deg auto'};
+    const h=v.getDimensions().y,center=v.getBoundingBoxCenter(),camera=mode==='Camera',port=mode==='Port';
+    const target=camera||port?[center.x+(s.open?(camera ? .35 : -.35):0)*h,center.y+h*(port?-.46:model.id==='duo' ? .34 : .32),center.z].map(n=>n+'m').join(' '):'auto auto auto';
+    v.cameraTarget=target;v.cameraOrbit=orbit[mode];
+    v.fieldOfView=(camera?(s.open?13:16):port?20:model.id==='14promax'?20:30)+'deg';
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(modes[i]===mode)));
+  }
+  function hide(){
+    bar.hidden=true;if(fold)fold.hidden=true;
+    host.classList.remove('at-show-3d');toggle.textContent='3D view';status.textContent=model.id==='se2'?'iPhone SE (2020) · All finishes':finish+' · Product photo';
+  }
+  function show(){
+    s.preferPhoto=false;toggle.disabled=false;toggle.textContent='Photo';host.classList.add('at-show-3d');bar.hidden=false;
+    if(fold){fold.hidden=false;fold.textContent=s.open?'Fold':'Unfold'}
+    status.replaceChildren(finish+(model.id==='se2'?' · Adapted SE 2022 exterior · ':' · 3D illustration · '),attributionLink(asset.source,asset.author),' · ',
+      ...(asset.componentSource?[attributionLink(asset.componentSource,'mark: kirigami318'),' · ']:[]),attributionLink(license,'CC BY 4.0'));
+    status.title=[asset.changes,'Lighting and finishes adapted for AppleTrade.ae',asset.componentSource?'Camera detailing adapted':''].filter(Boolean).join('. ');
+  }
+  async function load(){
+    s.cancel();const ticket=serial;hide();v?.remove();v=null;toggle.disabled=true;toggle.textContent='Loading 3D…';
+    status.textContent='Preparing '+model.name+' · '+finish;
+    let done=false;
+    function fail(){
+      if(ticket!==serial||done)return;
+      s.cancel();v?.remove();v=null;hide();toggle.disabled=false;toggle.textContent='Retry 3D';status.textContent='3D unavailable · '+finish;
+    }
+    timer=setTimeout(fail,45000);
+    try{
+      const [url]=await Promise.all([source(s.open?asset.openUrl:asset.url),loadLibrary()]);
+      if(ticket!==serial)return;
+      v=document.createElement('model-viewer');
+      for(const [k,value] of Object.entries({'camera-controls':'','touch-action':'pan-y','interaction-prompt':'none',loading:'eager',orientation:asset.orientation,
+        'min-field-of-view':'7deg','max-field-of-view':'45deg','max-camera-orbit':'Infinity 178deg Infinity',
+        'shadow-intensity':'0.8','shadow-softness':'0.95',exposure:'1.13',alt:model.name+' in '+finish+'. Drag to rotate, pinch to zoom.'}))v.setAttribute(k,value);
+      v.addEventListener('error',fail,{once:true});
+      v.addEventListener('progress',e=>{if(serial===ticket&&!done)status.textContent=model.name+' · Loading 3D '+Math.floor(e.detail.totalProgress*100)+'%'});
+      function ready(){
+        if(ticket!==serial||done)return;
+        try{
+          applyFinish(v,materials);
+          for(const mat of v.model.materials){
+            if(!/^(Case rails|Duo frame|Duo hinge|Duo camera trim|Lens outer trim|Anodized_aluminum|Duo rear|Rear glass|Frosted_glass|Lens sapphire)$/i.test(mat.name))continue;
+            const p=mat.pbrMetallicRoughness;
+            if(model.id==='17pro' && mat.name==='Frosted_glass')mat.normalTexture?.setTexture(null);
+            if(/^(Case rails|Duo frame|Duo hinge|Duo camera trim|Lens outer trim|Anodized_aluminum)$/i.test(mat.name)){p.setMetallicFactor(.64);p.setRoughnessFactor(.29)}
+            if(/^(Duo rear|Rear glass|Frosted_glass)$/.test(mat.name)){p.setMetallicFactor(.16);p.setRoughnessFactor(.38)}
+            if(mat.name==='Lens sapphire'){p.setRoughnessFactor(.11);p.setMetallicFactor(.42)}
+          }
+          pose();v.jumpCameraToGoal();clearTimeout(timer);show();done=true;
+        }catch(error){console.warn(error);fail()}
+      }
+      v.addEventListener('load',()=>{
+        if(ticket!==serial)return;
+        if(!asset.nativeVariants?.includes(finish))return ready();
+        if(!v.availableVariants.includes(finish))return fail();
+        v.addEventListener('variant-applied',ready,{once:true});v.variantName=finish;
+      },{once:true});
+      host.append(v);v.src=url;
+    }catch(error){fail()}
+  }
+  if(!s.preferPhoto)load();
+}
+window.ATViewer={update,hasFinish:(model,category,finish)=>Boolean(getChoice(model,category,finish))};
 }());
