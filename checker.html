@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iPhone Model Checker | AppleTrade.ae</title>
+<title>Device Checker | AppleTrade.ae</title>
 <link rel="stylesheet" href="styles.css?v=mobile-nav-1">
-<script src="data.js"></script><script src="common.js?v=checker1"></script>
+<script src="data.js"></script><script src="common.js?v=devices3"></script>
 <style>
 body{background:#f5f5f7;color:#17171a}
 #lookup{max-width:740px;margin:auto;padding:clamp(32px,6vw,76px) 18px 80px;font:16px/1.55 system-ui;color:#1d1d1f}
@@ -26,463 +26,85 @@ body{background:#f5f5f7;color:#17171a}
 #lookup aside,#notice:not(:empty){padding:15px;background:#f4f6fa;border-radius:14px;margin-bottom:18px}
 #lookup #notice.warn{background:#fff1d8;color:#783c00}
 @media(max-width:510px){#lookup form div,#compare{flex-direction:column}#lookup dl{font-size:14px}}
-</style></head><body><script>
-shell('checker','iPhone Model Checker | AppleTrade.ae',`<main id="lookup">
-<small>APPLETRADE.AE &nbsp; / &nbsp; FREE TOOL</small>
-<h1>iPhone Model Checker</h1>
-<p>Find your iPhone’s original colour and storage with a supported part number. An A-number shows the model and available options.</p>
-<article><form><label for="code">Part number or A-number</label><div><input id="code" placeholder="MU793AA/A or A3106" maxlength="22" autocomplete="off" spellcheck="false" autocapitalize="characters"><button>Check iPhone</button></div></form>
-Try <button class="sample">MU793AA/A</button> <button class="sample">A3106</button>
-<details><summary>Where do I find my number?</summary><p>Open Settings → General → About. Copy the value beside Model Number for the part number. Tap it once to switch to the A-number. Keep your IMEI and serial number private.</p></details></article>
+#lookup .head{display:flex;align-items:center;gap:12px}#lookup .head img{object-fit:contain;width:26%;max-height:140px}#lookup .head h2{font-size:clamp(23px,4vw,32px);overflow-wrap:anywhere}#lookup .go{color:white}#lookup .sample{margin:3px 0}#lookup select{margin-top:5px}#result{scroll-margin-top:165px}#lookup small{overflow-wrap:anywhere}#lookup form div{margin-bottom:6px}#lookup summary{font-weight:600}</style><script src="product-images.js?v=20261006-3"></script><script src="device-directory.js?v=1"></script></head><body><script>
+shell('checker','Device Checker | AppleTrade.ae',`<main id="lookup">
+<small>IPHONE &nbsp; / &nbsp; IPAD &nbsp; / &nbsp; MAC</small>
+<h1>Device Checker</h1>
+<p>Enter a part number to find the original finish and storage where available. An A-number identifies the model or family.</p>
+<article><form><label for="code">Part number, model number or device name</label><div><input id="code" placeholder="MJR74AH/A or A3713" maxlength="110" autocomplete="off" spellcheck="false" autocapitalize="characters"><button>Check device</button></div></form>
+Try <button class="sample">MU793AA/A</button> <button class="sample">A3354</button> <button class="sample">A2337</button>
+<details><summary>Where do I find the number?</summary><p>iPhone or iPad — open Settings → General → About. Copy the value beside Model Number. Tap it to switch to the A-number.</p><p>Mac — open System Information → Hardware and look for Model Identifier or Model Number. You can also use the part number on the box. Keep serial numbers and IMEIs private.</p></details></article>
 <div role="status" id="result"></div>
-<aside>Lookups run on this device. Coverage includes selected UAE and US part numbers. <a href="https://support.apple.com/en-ae/108044">Apple model guide ↗</a></aside></main>`);
-</script><script>
-// Hardware variants from Apple Support 108044. Order configurations from Sharaf DG UAE, Virgin UAE and EveryMac US.
-const variants={"A3473":["18promax","USA, Puerto Rico"],
-"A3716":["18promax","Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar"],
-"A3718":["18promax","China mainland"],
-"A3717":["18promax","other countries and regions"],
-"A3472":["18pro","USA, Puerto Rico"],
-"A3713":["18pro","Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar"],
-"A3715":["18pro","China mainland"],
-"A3714":["18pro","other countries and regions"],
-"A3575":["17e","United States, Puerto Rico, Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3635":["17e","China mainland"],
-"A3634":["17e","other countries and regions"],
-"A3257":["17promax","United States, Puerto Rico"],
-"A3525":["17promax","Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3527":["17promax","China mainland"],
-"A3526":["17promax","other countries and regions"],
-"A3256":["17pro","United States, Puerto Rico"],
-"A3522":["17pro","Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3524":["17pro","China mainland"],
-"A3523":["17pro","other countries and regions"],
-"A3258":["17","United States, Puerto Rico"],
-"A3519":["17","Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3521":["17","China mainland"],
-"A3520":["17","other countries and regions"],
-"A3260":["air","United States, Puerto Rico, Bahrain, Canada, Guam, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3516":["air","Japan"],
-"A3518":["air","China mainland"],
-"A3517":["air","other countries and regions"],
-"A3212":["16e","United States, Puerto Rico"],
-"A3408":["16e","Bahrain, Canada, Iraq, Guam, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands"],
-"A3410":["16e","China mainland"],
-"A3409":["16e","other countries and regions"],
-"A3084":["16promax","United States, Puerto Rico"],
-"A3295":["16promax","Bahrain, Canada, Iraq, Guam, Japan, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, U.S. Virgin Islands"],
-"A3297":["16promax","China mainland, Hong Kong, Macao"],
-"A3296":["16promax","other countries and regions"],
-"A3083":["16pro","United States, Puerto Rico"],
-"A3294":["16pro","China mainland, Hong Kong, Macao"],
-"A3293":["16pro","other countries and regions"],
-"A3082":["16plus","United States, Puerto Rico"],
-"A3291":["16plus","China mainland, Hong Kong, Macao"],
-"A3290":["16plus","other countries and regions"],
-"A3081":["16","United States, Puerto Rico"],
-"A3288":["16","China mainland, Hong Kong, Macao"],
-"A3287":["16","other countries and regions"],
-"A2849":["15promax","United States, Puerto Rico"],
-"A3105":["15promax","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A3108":["15promax","China mainland, Hong Kong, Macao"],
-"A3106":["15promax","other countries and regions"],
-"A2848":["15pro","United States, Puerto Rico"],
-"A3101":["15pro","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A3104":["15pro","China mainland, Hong Kong, Macao"],
-"A3102":["15pro","other countries and regions"],
-"A2847":["15plus","United States, Puerto Rico"],
-"A3093":["15plus","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A3096":["15plus","China mainland, Hong Kong, Macao"],
-"A3094":["15plus","other countries and regions"],
-"A2846":["15","United States, Puerto Rico"],
-"A3089":["15","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A3092":["15","China mainland, Hong Kong, Macao"],
-"A3090":["15","other countries and regions"],
-"A2651":["14promax","United States, Puerto Rico"],
-"A2893":["14promax","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A2896":["14promax","China mainland, Hong Kong, Macao"],
-"A2895":["14promax","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2894":["14promax","other countries and regions"],
-"A2650":["14pro","United States, Puerto Rico"],
-"A2889":["14pro","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A2892":["14pro","China mainland, Hong Kong, Macao"],
-"A2891":["14pro","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2890":["14pro","other countries and regions"],
-"A2632":["14plus","United States, Puerto Rico"],
-"A2885":["14plus","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A2888":["14plus","China mainland, Hong Kong, Macao"],
-"A2887":["14plus","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2886":["14plus","other countries and regions"],
-"A2649":["14","United States, Puerto Rico"],
-"A2881":["14","Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands"],
-"A2884":["14","China mainland, Hong Kong, Macao"],
-"A2883":["14","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2882":["14","other countries and regions"],
-"A2595":["se3","United States, Canada, Puerto Rico, U.S. Virgin Islands, Guam, Mexico, Saudi Arabia"],
-"A2782":["se3","Japan"],
-"A2784":["se3","Russia, Armenia, Belarus, Kazakhstan, Kyrgyzstan"],
-"A2785":["se3","China"],
-"A2783":["se3","other countries and regions"],
-"A2484":["13promax","United States"],
-"A2641":["13promax","Canada, Japan, Mexico, Saudi Arabia"],
-"A2644":["13promax","China mainland, Hong Kong, Macao"],
-"A2645":["13promax","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2643":["13promax","other countries and regions"],
-"A2483":["13pro","United States"],
-"A2636":["13pro","Canada, Japan, Mexico, Saudi Arabia"],
-"A2639":["13pro","China mainland, Hong Kong, Macao"],
-"A2640":["13pro","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2638":["13pro","other countries and regions"],
-"A2482":["13","United States"],
-"A2631":["13","Canada, Japan, Mexico, Saudi Arabia"],
-"A2634":["13","China mainland, Hong Kong, Macao"],
-"A2635":["13","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2633":["13","other countries and regions"],
-"A2481":["13mini","United States"],
-"A2626":["13mini","Canada, Japan, Mexico, Saudi Arabia"],
-"A2629":["13mini","China mainland"],
-"A2630":["13mini","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia"],
-"A2628":["13mini","other countries and regions"],
-"A2342":["12promax","United States"],
-"A2410":["12promax","Canada, Japan"],
-"A2412":["12promax","China mainland, Hong Kong, Macao"],
-"A2411":["12promax","other countries and regions"],
-"A2341":["12pro","United States"],
-"A2406":["12pro","Canada, Japan"],
-"A2408":["12pro","China mainland, Hong Kong, Macao"],
-"A2407":["12pro","other countries and regions"],
-"A2172":["12","United States"],
-"A2402":["12","Canada, Japan"],
-"A2404":["12","China Mainland, Hong Kong, Macao"],
-"A2403":["12","other countries and regions"],
-"A2176":["12mini","United States"],
-"A2398":["12mini","Canada, Japan"],
-"A2400":["12mini","China mainland"],
-"A2399":["12mini","other countries and regions"],
-"A2160":["11pro","Canada, United States"],
-"A2217":["11pro","China mainland, Hong Kong, Macao"],
-"A2215":["11pro","other countries and regions"],
-"A2161":["11promax","Canada, United States"],
-"A2220":["11promax","China mainland, Hong Kong, Macao"],
-"A2218":["11promax","other countries and regions"],
-"A2111":["11","Canada, United States"],
-"A2223":["11","China mainland, Hong Kong, Macao"],
-"A2221":["11","other countries and regions"]};
-const parts={"MU783AA/A":["15promax","White Titanium","256GB"],
-"MU7A3AA/A":["15promax","Blue Titanium","256GB"],
-"MU773AA/A":["15promax","Black Titanium","256GB"],
-"MU7D3AA/A":["15promax","White Titanium","512GB"],
-"MU7F3AA/A":["15promax","Blue Titanium","512GB"],
-"MU7H3AA/A":["15promax","White Titanium","1TB"],
-"MYWK3AE/A":["16promax","Natural Titanium","256GB"],
-"MYWG3AE/A":["16promax","Black Titanium","256GB"],
-"MYWJ3AE/A":["16promax","Desert Titanium","256GB"],
-"MYWH3AE/A":["16promax","White Titanium","256GB"],
-"MYWL3AE/A":["16promax","Black Titanium","512GB"],
-"MYWT3AE/A":["16promax","Desert Titanium","1TB"],
-"MYWQ3AE/A":["16promax","Black Titanium","1TB"],
-"MFY84AH/A":["17promax","Silver","256GB"],
-"MFY94AH/A":["17promax","Cosmic Orange","256GB"],
-"MFYA4AH/A":["17promax","Deep Blue","256GB"],
-"MFYE4AH/A":["17promax","Deep Blue","512GB"],
-"MFYF4AH/A":["17promax","Silver","1TB"],
-"MFYH4AH/A":["17promax","Deep Blue","1TB"],
-"MG854AH/A":["17pro","Silver","256GB"],
-"MG864AH/A":["17pro","Cosmic Orange","256GB"],
-"MG874AH/A":["17pro","Deep Blue","256GB"],
-"MG8C4AH/A":["17pro","Deep Blue","512GB"],
-"MG8D4AH/A":["17pro","Silver","1TB"],
-"MG694AH/A":["17","Mist Blue","256GB"],
-"MG684AH/A":["17","White","256GB"],
-"MG674AH/A":["17","Black","256GB"],
-"MG6D4AH/A":["17","Black","512GB"],
-"MG6H4AH/A":["17","Sage","512GB"],
-"MYN13AE/A":["16pro","White Titanium","256GB"],
-"MYN23AE/A":["16pro","Desert Titanium","256GB"],
-"MYN03AE/A":["16pro","Black Titanium","256GB"],
-"MYMW3AE/A":["16pro","White Titanium","128GB"],
-"MYMX3AE/A":["16pro","Desert Titanium","128GB"],
-"MYNC3AE/A":["16pro","Natural Titanium","1TB"],
-"MYMY3AE/A":["16pro","Natural Titanium","128GB"],
-"MYN73AE/A":["16pro","Natural Titanium","512GB"],
-"MYN53AE/A":["16pro","White Titanium","512GB"],
-"MYNA3AE/A":["16pro","Desert Titanium","1TB"],
-"MYDW3AE/A":["16","Black","256GB"],
-"MYE03AE/A":["16","Ultramarine","256GB"],
-"MYDQ3AE/A":["16","Black","128GB"],
-"MYDR3AE/A":["16","White","128GB"],
-"MYE53AE/A":["16","Ultramarine","512GB"],
-"MYE33AE/A":["16","White","512GB"],
-"MYDT3AE/A":["16","Pink","128GB"],
-"MYDU3AE/A":["16","Ultramarine","128GB"],
-"MYE23AE/A":["16","Black","512GB"],
-"MYE43AE/A":["16","Pink","512GB"],
-"MYE63AE/A":["16","Teal","512GB"],
-"MTV63AA/A":["15pro","Blue Titanium","256GB"],
-"MTV53AA/A":["15pro","Natural Titanium","256GB"],
-"MTV13AA/A":["15pro","Black Titanium","256GB"],
-"MTUV3AA/A":["15pro","Black Titanium","128GB"],
-"MTUX3AA/A":["15pro","Natural Titanium","128GB"],
-"MTV73AA/A":["15pro","Black Titanium","512GB"],
-"MTV83AA/A":["15pro","White Titanium","512GB"],
-"MTVA3AA/A":["15pro","Blue Titanium","512GB"],
-"MTVC3AA/A":["15pro","Black Titanium","1TB"],
-"MU7J3AA/A":["15promax","Natural Titanium","1TB"],
-"MTP93AA/A":["15","Blue","256GB"],
-"MTP83AA/A":["15","Yellow","256GB"],
-"MTP63AA/A":["15","Black","256GB"],
-"MTPC3AA/A":["15","Black","512GB"],
-"MTPA3AA/A":["15","Green","256GB"],
-"MTP03AA/A":["15","Black","128GB"],
-"MTPH3AA/A":["15","Green","512GB"],
-"MTPG3AA/A":["15","Blue","512GB"],
-"MTPD3AA/A":["15","Pink","512GB"],
-"MTPF3AA/A":["15","Yellow","512GB"],
-"MQ9W3AA/A":["14promax","Gold","256GB"],
-"MQ9E3AH/A":["14promax","Deep Purple","256GB"],
-"MQC23AA/A":["14promax","Space Black","1TB"],
-"MQ993AH/A":["14promax","Deep Purple","128GB"],
-"MQ9P3AA/A":["14promax","Space Black","128GB"],
-"MQ9T3AA/A":["14promax","Deep Purple","128GB"],
-"MQ963AH/A":["14promax","Space Black","128GB"],
-"MQ9X3AA/A":["14promax","Deep Purple","256GB"],
-"MQAH3AA/A":["14promax","Silver","512GB"],
-"MQAF3AA/A":["14promax","Space Black","512GB"],
-"MQAJ3AA/A":["14promax","Gold","512GB"],
-"MQC33AA/A":["14promax","Silver","1TB"],
-"MQC43AA/A":["14promax","Gold","1TB"],
-"MJX84AH/A":["18promax","Glacier","256GB"],
-"MJX64AH/A":["18promax","Silver","256GB"],
-"MJX94AH/A":["18promax","Black","512GB"],
-"MJXD4AH/A":["18promax","Glacier","512GB"],
-"MJXE4AH/A":["18promax","Black","1TB"],
-"MJR54AH/A":["18pro","Black","256GB"],
-"MJR64AH/A":["18pro","Silver","256GB"],
-"MJR84AH/A":["18pro","Glacier","256GB"],
-"MJRE4AH/A":["18pro","Glacier","512GB"],
-"MPUF3AA/A":["14","Midnight","128GB"],
-"MPV03AA/A":["14","Purple","128GB"],
-"MR3X3AA/A":["14","Yellow","128GB"],
-"MPWP3AA/A":["14","Blue","256GB"],
-"MPVX3AA/A":["14","Midnight","256GB"],
-"MPWW3AA/A":["14","Midnight","512GB"],
-"MPX93AA/A":["14","Purple","512GB"],
-"MPXV3AA/A":["14pro","Space Black","128GB"],
-"MQ083AA/A":["14pro","Gold","128GB"],
-"MQ023AA/A":["14pro","Silver","128GB"],
-"MQ0T3AA/A":["14pro","Space Black","256GB"],
-"MQ1F3AA/A":["14pro","Deep Purple","256GB"],
-"MQ103AA/A":["14pro","Silver","256GB"],
-"MQ1M3AA/A":["14pro","Space Black","512GB"],
-"MQ293AA/A":["14pro","Deep Purple","512GB"],
-"MQ233AA/A":["14pro","Gold","512GB"],
-"MQ1W3AA/A":["14pro","Silver","512GB"],
-"MQ2N3AA/A":["14pro","Silver","1TB"],
-"MQ323AA/A":["14pro","Deep Purple","1TB"],
-"MQ2V3AA/A":["14pro","Gold","1TB"],
-"MLPF3AA/A":["13","Midnight","128GB"],
-"MLQ63AA/A":["13","Midnight","256GB"],
-"MLQA3AA/A":["13","Blue","256GB"],
-"MLQC3AA/A":["13","Midnight","512GB"],
-"MNGM3AA/A":["13","Green","512GB"],
-"MLQE3AA/A":["13","Pink","512GB"],
-"MLL63AA/A":["13promax","Graphite","128GB"],
-"MLL93AA/A":["13promax","Sierra Blue","128GB"],
-"MLL83AA/A":["13promax","Gold","128GB"],
-"MLLA3AA/A":["13promax","Graphite","256GB"],
-"MLLE3AA/A":["13promax","Sierra Blue","256GB"],
-"MLLJ3AA/A":["13promax","Sierra Blue","512GB"],
-"MLLH3AA/A":["13promax","Gold","512GB"],
-"MND13AA/A":["13promax","Alpine Green","512GB"],
-"MLLN3AA/A":["13promax","Sierra Blue","1TB"],
-"MGJA3AA/A":["12","Black","128GB"],
-"MGJG3AA/A":["12","Black","256GB"],
-"MGJH3AA/A":["12","White","256GB"],
-"MHDH3AA/A":["11","Black","128GB"],
-"MHDJ3AA/A":["11","White","128GB"],
-"MXVA3AE/A":["16plus","Black","128GB"],
-"MXVE3AE/A":["16plus","Ultramarine","128GB"],
-"MXVC3AE/A":["16plus","White","128GB"],
-"MXVD3AE/A":["16plus","Pink","128GB"],
-"MXVG3AE/A":["16plus","Black","256GB"],
-"MXVK3AE/A":["16plus","Ultramarine","256GB"],
-"MXVN3AE/A":["16plus","Black","512GB"],
-"MXVR3AE/A":["16plus","Ultramarine","512GB"],
-"MXVP3AE/A":["16plus","White","512GB"],
-"MXVT3AE/A":["16plus","Teal","512GB"],
-"MU173AA/A":["15plus","Green","128GB"],
-"MU103AA/A":["15plus","Pink","128GB"],
-"MU183AA/A":["15plus","Black","256GB"],
-"MU1F3AA/A":["15plus","Blue","256GB"],
-"MU1Q3AA/A":["15plus","Green","512GB"],
-"MU1H3AA/A":["15plus","Black","512GB"],
-"MU1P3AA/A":["15plus","Blue","512GB"],
-"MG184AH/A":["air","Space Black","256GB"],
-"MG1D4AH/A":["air","Sky Blue","256GB"],
-"MG1E4AH/A":["air","Space Black","512GB"],
-"MG1G4AH/A":["air","Cloud White","512GB"],
-"MG1H4AH/A":["air","Light Gold","512GB"],
-"MHRN4AH/A":["17e","Black","256GB"],
-"MHRT4AH/A":["17e","White","512GB"],
-"MHRR4AH/A":["17e","Black","512GB"],
-"MHRU4AH/A":["17e","Soft Pink","512GB"],
-"MD1F4AE/A":["16e","Black","128GB"],
-"MD1G4AE/A":["16e","White","128GB"],
-"MD1H4AE/A":["16e","Black","256GB"],
-"MD1J4AE/A":["16e","White","256GB"],
-"MD1L4AE/A":["16e","Black","512GB"],
-"MD1P4AE/A":["16e","White","512GB"],
-"MR693AA/A":["14plus","Yellow","128GB"],
-"MQ523AA/A":["14plus","Blue","128GB"],
-"MQ503AA/A":["14plus","Purple","128GB"],
-"MQ533AA/A":["14plus","Midnight","256GB"],
-"MR6D3AA/A":["14plus","Yellow","256GB"],
-"MQ583AA/A":["14plus","Blue","256GB"],
-"MQ5G3AA/A":["14plus","Blue","512GB"],
-"MQ5E3AA/A":["14plus","Purple","512GB"],
-"MLVD3AA/A":["13pro","Sierra Blue","128GB"],
-"MLVF3AA/A":["13pro","Silver","256GB"],
-"MLVP3AA/A":["13pro","Sierra Blue","256GB"],
-"MLVK3AA/A":["13pro","Gold","256GB"],
-"MLK13AA/A":["13mini","Starlight","128GB"],
-"MLK63AA/A":["13mini","Starlight","256GB"],
-"MLK53AA/A":["13mini","Midnight","256GB"],
-"MLK73AA/A":["13mini","Pink","256GB"],
-"MLKA3AA/A":["13mini","Midnight","512GB"],
-"MLKC3AA/A":["13mini","Starlight","512GB"],
-"MGD83AA/A":["12promax","Silver","128GB"],
-"MGD73AA/A":["12promax","Graphite","128GB"],
-"MGDA3AA/A":["12promax","Pacific Blue","128GB"],
-"MGDD3AA/A":["12promax","Silver","256GB"],
-"MGDF3AA/A":["12promax","Pacific Blue","256GB"],
-"MGDC3AA/A":["12promax","Graphite","256GB"],
-"MGDG3AA/A":["12promax","Graphite","512GB"],
-"MGDH3AA/A":["12promax","Silver","512GB"],
-"MGDL3AA/A":["12promax","Pacific Blue","512GB"],
-"MGDK3AA/A":["12promax","Gold","512GB"],
-"MGMK3AA/A":["12pro","Graphite","128GB"],
-"MGML3AA/A":["12pro","Silver","128GB"],
-"MGMP3AA/A":["12pro","Graphite","256GB"],
-"MGMQ3AA/A":["12pro","Silver","256GB"],
-"MGMV3AA/A":["12pro","Silver","512GB"],
-"MGMX3AA/A":["12pro","Pacific Blue","512GB"],
-"MGE33AA/A":["12mini","Black","128GB"],
-"MGE43AA/A":["12mini","White","128GB"],
-"MJQH3AA/A":["12mini","Purple","256GB"],
-"MGEA3AA/A":["12mini","White","256GB"],
-"MGEE3AA/A":["12mini","Green","256GB"],
-"MWHK2AH/A":["11promax","Silver","256GB"],
-"MWHR2AE/A":["11promax","Midnight Green","512GB"],
-"MWCC2AE/A":["11pro","Midnight Green","256GB"],
-"MWCF2AE/A":["11pro","Gold","512GB"],
-"MU793AA/A":["15promax","Natural Titanium","256GB"],
-"MFXG4LL/A":["17promax","Silver","256GB"],
-"MFXK4LL/A":["17promax","Silver","512GB"],
-"MFXN4LL/A":["17promax","Silver","1TB"],
-"MFXR4LL/A":["17promax","Silver","2TB"],
-"MG494LL/A":["17","Lavender","256GB"],
-"MG4A4LL/A":["17","Sage","256GB"],
-"MG4Q4LL/A":["17","Sage","512GB"],
-"MG484LL/A":["17","Mist Blue","256GB"],
-"MG4H4LL/A":["17","Mist Blue","512GB"],
-"MG474LL/A":["17","White","256GB"],
-"MG4F4LL/A":["17","White","512GB"],
-"MG464LL/A":["17","Black","256GB"],
-"MG4E4LL/A":["17","Black","512GB"],
-"MHRP4LL/A":["17e","White","256GB"],
-"MYW53LL/A":["16promax","Desert Titanium","256GB"],
-"MYW93LL/A":["16promax","Desert Titanium","512GB"],
-"MYWE3LL/A":["16promax","Desert Titanium","1TB"],
-"MYMC3LL/A":["16pro","Desert Titanium","128GB"],
-"MYMJ3LL/A":["16pro","Desert Titanium","256GB"],
-"MYMN3LL/A":["16pro","Desert Titanium","512GB"],
-"MYMT3LL/A":["16pro","Desert Titanium","1TB"],
-"MXUW3LL/A":["16plus","Ultramarine","128GB"],
-"MXV33LL/A":["16plus","Ultramarine","256GB"],
-"MXV83LL/A":["16plus","Ultramarine","512GB"],
-"MD0E4LL/A":["16e","White","128GB"],
-"MU683LL/A":["15promax","Natural Titanium","256GB"],
-"MU6D3LL/A":["15promax","Natural Titanium","512GB"],
-"MU6H3LL/A":["15promax","Natural Titanium","1TB"],
-"MU673LL/A":["15promax","White Titanium","256GB"],
-"MU6C3LL/A":["15promax","White Titanium","512GB"],
-"MU6G3LL/A":["15promax","White Titanium","1TB"],
-"MU693LL/A":["15promax","Blue Titanium","256GB"],
-"MU6E3LL/A":["15promax","Blue Titanium","512GB"],
-"MU6J3LL/A":["15promax","Blue Titanium","1TB"],
-"MU663LL/A":["15promax","Black Titanium","256GB"],
-"MU6A3LL/A":["15promax","Black Titanium","512GB"],
-"MU6F3LL/A":["15promax","Black Titanium","1TB"],
-"MTQP3LL/A":["15pro","Natural Titanium","128GB"],
-"MTQU3LL/A":["15pro","Natural Titanium","256GB"],
-"MTQY3LL/A":["15pro","Natural Titanium","512GB"],
-"MTU53LL/A":["15pro","Natural Titanium","1TB"],
-"MTXV3LL/A":["15plus","Blue","128GB"],
-"MU013LL/A":["15plus","Blue","256GB"],
-"MU063LL/A":["15plus","Blue","512GB"],
-"MTLY3LL/A":["15","Blue","128GB"],
-"MTM73LL/A":["15","Blue","256GB"],
-"MTMF3LL/A":["15","Blue","512GB"],
-"MQ8R3LL/A":["14promax","Deep Purple","128GB"],
-"MQ8W3LL/A":["14promax","Deep Purple","256GB"],
-"MQ913LL/A":["14promax","Deep Purple","512GB"],
-"MQ953LL/A":["14promax","Deep Purple","1TB"],
-"MQ0E3LL/A":["14pro","Deep Purple","128GB"],
-"MQ1D3LL/A":["14pro","Deep Purple","256GB"],
-"MQ273LL/A":["14pro","Deep Purple","512GB"],
-"MQ303LL/A":["14pro","Deep Purple","1TB"],
-"MR3J3LL/A":["14","Yellow","128GB"],
-"MR3K3LL/A":["14","Yellow","256GB"],
-"MR3P3LL/A":["14","Yellow","512GB"],
-"MPVH3LL/A":["14","Blue","128GB"],
-"MPWM3LL/A":["14","Blue","256GB"],
-"MPXL3LL/A":["14","Blue","512GB"],
-"MNCP3LL/A":["13promax","Alpine Green","128GB"],
-"MNCQ3LL/A":["13promax","Alpine Green","256GB"],
-"MNCR3LL/A":["13promax","Alpine Green","512GB"],
-"MNCT3LL/A":["13promax","Alpine Green","1TB"],
-"MNDT3LL/A":["13pro","Alpine Green","128GB"],
-"MNDU3LL/A":["13pro","Alpine Green","256GB"],
-"MNDV3LL/A":["13pro","Alpine Green","512GB"],
-"MNDW3LL/A":["13pro","Alpine Green","1TB"],
-"MLKP3LL/A":["13promax","Sierra Blue","128GB"],
-"MLTT3LL/A":["13pro","Sierra Blue","128GB"],
-"MLHP3LL/A":["13mini","Pink","128GB"],
-"MG913LL/A":["12promax","Pacific Blue","128GB"],
-"MGEK3LL/A":["12","Blue","64GB"],
-"MG633LL/A":["12mini","Blue","64GB"],
-"MWFC2LL/A":["11promax","Gold","64GB"],
-"MW9E2LL/A":["11pro","Gold","64GB"],
-"MWHU2LL/A":["11","White","64GB"]};
-const el=id=>document.getElementById(id), input=el('code'), out=el('result');
-function lookup(explicit){
- const key=input.value.toUpperCase().replace(/\s/g,'');
- const part=parts[key], variant=variants[key];
- out.replaceChildren();
- if(!part&&!variant){
- if(explicit||/^A\d{4}$|^[A-Z0-9]{6,9}\/A$/.test(key))out.innerHTML='<article>'+(!key?'Enter a part number or A-number.':/^\d{12,}$/.test(key)?'Please use the model number, never your IMEI.':'No catalogue match. Check the full code, including the suffix. For a model lookup, tap Model Number in Settings → General → About and enter the A-number.')+'</article>';
- return}
- const [id,colour,capacity]=part||variant;
- const m=CATALOG.iphone.models.find(m=>m.id===id);
- const market=part?(key.endsWith('LL/A')?'United States':'Middle East (UAE listing)'):variant[1];
- const rows=[['Market',market], [part?'Original colour':'Colour options',part?colour:m.colors.join(', ')],[part?'Storage':'Storage options',part?capacity:m.storage.join(' · ')],['Display',m.display],['Chip',m.chip]];
- const gen=parseInt(id);
- if(id==='air'||(gen>=14&&market.startsWith('United States'))||((gen>=17)&&/United Arab Emirates|UAE/.test(market)))rows.push(['SIM','eSIM only']);
- const select=(label,k,options)=>'<label>'+label+'<select id="'+k+'"><option value="">Select…</option>'+options.map(c=>'<option>'+c+'</option>').join('')+'<option>Other</option></select></label>';
- out.innerHTML='<article><small>'+key+' · '+(part?'PART NUMBER MATCH':'MODEL ONLY')+'</small><h2>'+m.name+'</h2>'+
- (part?'':'<p>Use a supported part number to narrow down the options below.</p>')+
+<article><label for="browse">Browse by model</label><select id="browse"><option value="">Choose iPhone, iPad or Mac…</option></select></article>
+<aside>Lookups run on your device. Coverage varies by market and year.</aside></main>`);
+
+(()=>{
+const el=id=>document.getElementById(id), input=el('code'), out=el('result'),browse=el('browse');
+if(!window.deviceImageSources)console.info('No image registry');
+if(typeof directory==='undefined'){out.textContent='Catalogue could not load. Refresh to retry.';return}
+const {models,codes,configs}=directory;
+const parts=new Map(configs.map(([key,...v])=>[key,v])), ids=new Map(codes.map(([key,...v])=>[key,v]));
+const regions={"A3473":"USA, Puerto Rico","A3716":"Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar","A3718":"China mainland","A3717":"other countries and regions","A3472":"USA, Puerto Rico","A3713":"Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar","A3715":"China mainland","A3714":"other countries and regions","A3575":"United States, Puerto Rico, Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3635":"China mainland","A3634":"other countries and regions","A3257":"United States, Puerto Rico","A3525":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3527":"China mainland","A3526":"other countries and regions","A3256":"United States, Puerto Rico","A3522":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3524":"China mainland","A3523":"other countries and regions","A3258":"United States, Puerto Rico","A3519":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3521":"China mainland","A3520":"other countries and regions","A3260":"United States, Puerto Rico, Bahrain, Canada, Guam, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3516":"Japan","A3518":"China mainland","A3517":"other countries and regions","A3212":"United States, Puerto Rico","A3408":"Bahrain, Canada, Iraq, Guam, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3410":"China mainland","A3409":"other countries and regions","A3084":"United States, Puerto Rico","A3295":"Bahrain, Canada, Iraq, Guam, Japan, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, U.S. Virgin Islands","A3297":"China mainland, Hong Kong, Macao","A3296":"other countries and regions","A3083":"United States, Puerto Rico","A3294":"China mainland, Hong Kong, Macao","A3293":"other countries and regions","A3082":"United States, Puerto Rico","A3291":"China mainland, Hong Kong, Macao","A3290":"other countries and regions","A3081":"United States, Puerto Rico","A3288":"China mainland, Hong Kong, Macao","A3287":"other countries and regions","A2849":"United States, Puerto Rico","A3105":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3108":"China mainland, Hong Kong, Macao","A3106":"other countries and regions","A2848":"United States, Puerto Rico","A3101":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3104":"China mainland, Hong Kong, Macao","A3102":"other countries and regions","A2847":"United States, Puerto Rico","A3093":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3096":"China mainland, Hong Kong, Macao","A3094":"other countries and regions","A2846":"United States, Puerto Rico","A3089":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3092":"China mainland, Hong Kong, Macao","A3090":"other countries and regions","A2651":"United States, Puerto Rico","A2893":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2896":"China mainland, Hong Kong, Macao","A2895":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2894":"other countries and regions","A2650":"United States, Puerto Rico","A2889":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2892":"China mainland, Hong Kong, Macao","A2891":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2890":"other countries and regions","A2632":"United States, Puerto Rico","A2885":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2888":"China mainland, Hong Kong, Macao","A2887":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2886":"other countries and regions","A2649":"United States, Puerto Rico","A2881":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2884":"China mainland, Hong Kong, Macao","A2883":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2882":"other countries and regions","A2595":"United States, Canada, Puerto Rico, U.S. Virgin Islands, Guam, Mexico, Saudi Arabia","A2782":"Japan","A2784":"Russia, Armenia, Belarus, Kazakhstan, Kyrgyzstan","A2785":"China","A2783":"other countries and regions","A2484":"United States","A2641":"Canada, Japan, Mexico, Saudi Arabia","A2644":"China mainland, Hong Kong, Macao","A2645":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2643":"other countries and regions","A2483":"United States","A2636":"Canada, Japan, Mexico, Saudi Arabia","A2639":"China mainland, Hong Kong, Macao","A2640":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2638":"other countries and regions","A2482":"United States","A2631":"Canada, Japan, Mexico, Saudi Arabia","A2634":"China mainland, Hong Kong, Macao","A2635":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2633":"other countries and regions","A2481":"United States","A2626":"Canada, Japan, Mexico, Saudi Arabia","A2629":"China mainland","A2630":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2628":"other countries and regions","A2342":"United States","A2410":"Canada, Japan","A2412":"China mainland, Hong Kong, Macao","A2411":"other countries and regions","A2341":"United States","A2406":"Canada, Japan","A2408":"China mainland, Hong Kong, Macao","A2407":"other countries and regions","A2172":"United States","A2402":"Canada, Japan","A2404":"China Mainland, Hong Kong, Macao","A2403":"other countries and regions","A2176":"United States","A2398":"Canada, Japan","A2400":"China mainland","A2399":"other countries and regions","A2160":"Canada, United States","A2217":"China mainland, Hong Kong, Macao","A2215":"other countries and regions","A2161":"Canada, United States","A2220":"China mainland, Hong Kong, Macao","A2218":"other countries and regions","A2111":"Canada, United States","A2223":"China mainland, Hong Kong, Macao","A2221":"other countries and regions"};
+const norm=x=>x.toUpperCase().replace(/[\s().-]/g,'');
+const families=['iPhone','iPad','Mac'];
+function family(n){return families.find(x=>n.startsWith(x))||'Mac'}
+for(const group of families){
+ const g=document.createElement('optgroup');g.label=group;
+ models.map(([n],i)=>[n,i]).filter(([n])=>family(n)===group).reverse().forEach(([n,i])=>g.append(new Option(n,i)));browse.append(g)
+}
+function show(i,code='',part=null,partial=false){
+ const [name,colors,sizes]=models[i], colour=part?.[1],capacity=part?.[2],type=family(name);
+ const cat=type==='iPhone'?'iphone':type==='iPad'?'ipad':'macbook';
+ const m=CATALOG[cat].models.find(x=>norm(x.name)===norm(name)||(x.id==='a16'&&name==='iPad (A16)')||(cat==='macbook'&&norm(x.name.replace('"','-inch'))===norm(name)));
+ const rows=[],row=(k,v)=>{if(v)rows.push([k,v])};
+ row(colour?'Original colour':'Listed colours',colour||(m?.colors||colors).join(', '));
+ row(capacity?'Storage':'Storage options',capacity||(cat==='iphone'&&m?m.storage:sizes).join(' · '));
+ row('Display',m?.display||name.match(/\d+(?:\.\d+)?-inch/)?.[0]);
+ row('Chip',m?.chip||name.match(/\b[MA]\d+(?: Pro| Max| Ultra)?\b/)?.[0]);
+ const market=regions[code]||(part&&!partial&&cat==='iphone'?(code.endsWith('LL/A')?'United States':'Middle East (UAE listing)'):'');
+ row('Market',market);
+ if(type==='iPhone'&&(m?.id==='air'||parseInt(m?.id)>=14&&market.startsWith('United States')||parseInt(m?.id)>=17&&/United Arab Emirates|UAE/.test(market)))row('SIM','eSIM only');
+ const select=(label,k,options)=>'<label>'+label+'<select id="'+k+'"><option value="">Select…</option>'+[...new Set(options)].map(c=>'<option>'+c+'</option>').join('')+'<option>Other</option></select></label>';
+ const compare=colour&&capacity,full=part&&!partial;
+ const url=m?'index.html?cat='+cat+'&model='+m.id+(m.colors.includes(colour)?'&finish='+m.colors.indexOf(colour):'')+(m.storage.includes(capacity)?'&size='+m.storage.indexOf(capacity):'')+'#showroom':'';
+ out.innerHTML='<article><small>'+(code?code+' · ':'')+(full?'PART NUMBER MATCH':part?'BASE CODE MATCH':'MODEL ONLY')+'</small><div class="head"><h2>'+name+'</h2></div>'+
+ (partial?'<p>Matched the product code. The regional suffix is unverified.</p>':'')+
+ (!compare?'<p>'+(part?'Some configuration details are unavailable.':'For exact storage and colour, try the full part number.')+'</p>':'')+
  '<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+
- (part?'<strong>Compare with your phone</strong><div id="compare">'+select('Current colour','finish',m.colors)+select('Capacity in About','size',m.storage)+'</div><div id="notice" role="status"></div>':'')+
- '<aside><b>Refurbishment status unknown.</b> A code cannot verify repairs. Check Settings → General → About for <a href="https://support.apple.com/en-ae/102658">Parts and Service History</a>, where available.</aside>'+
- '<a class="go" href="index.html?cat=iphone&model='+id+(part?'&finish='+m.colors.indexOf(colour)+'&size='+m.storage.indexOf(capacity):'')+'#showroom">Explore model →</a></article>';
- if(part)el('compare').onchange=()=>{
+ (compare?'<strong>Compare with your device</strong><div id="compare">'+select('Current colour','finish',[colour,...colors])+select('Capacity','size',[capacity,...sizes])+'</div><div id="notice" role="status"></div>':'')+
+ '<aside><b>Refurbishment status unknown.</b> A code cannot verify repairs.'+(type==='iPhone'?' Check <a href="https://support.apple.com/en-ae/102658">Parts and Service History</a> where available.':'')+'</aside>'+
+ (url?'<a class="go" href="'+url+'">Explore model →</a>':'')+'</article>';
+ if(m&&colour&&m.colors.includes(colour)&&window.deviceImageSources){
+ const urls=deviceImageSources(m,cat,colour).slice(),img=new Image();img.alt=name+' in '+colour;
+ img.onerror=()=>{if(urls.length)img.src=urls.shift();else img.remove()};
+ if(urls.length){out.querySelector('.head').prepend(img);img.src=urls.shift()}
+ }
+ if(compare)el('compare').onchange=()=>{
  const f=el('finish').value,s=el('size').value,n=el('notice');
  const diff=[f&&f!==colour?'Colour':'',s&&s!==capacity?'Storage':''].filter(Boolean);
  n.className=diff.length?'warn':'';
- n.textContent=diff.length?diff.join(' and ')+' differs from the listing. Recheck the code and inspect the phone for changes. This alone cannot prove refurbishment.':f||s?'Selected details match the listing.':'';
+ n.textContent=diff.length?diff.join(' and ')+(diff.length===1?' differs':' differ')+' from the listing. Recheck the code and inspect the device. This alone cannot prove refurbishment.':f||s?'Selected details match the listing.':'';
  };
 }
+function lookup(explicit){
+ let k=norm(input.value);out.replaceChildren();browse.value='';
+ if(/^[MFPZ][A-Z0-9]{3}\d[A-Z]{1,3}A$/.test(k)&&!ids.has(k)&&!k.startsWith('IPHONE'))k=k.slice(0,-1)+'/A';
+ const base=/^[A-Z0-9]{5}[A-Z]{1,3}(?:\/[A-Z])?$/.test(k)?k.slice(0,5):'';
+ const part=parts.get(k)||parts.get(base);
+ if(part)return show(part[0],k,part,!parts.has(k)||k.length===5);
+ const matches=ids.get(k)||models.reduce((a,[n],i)=>{if(norm(n)===k)a.push(i);return a},[]);
+ if(matches.length===1)return show(matches[0],ids.has(k)?k:'');
+ if(matches.length>1){
+ out.innerHTML='<article>Several models share this number. Choose yours.<select aria-label="Matching models"><option value="">Select model…</option></select></article>';
+ const sel=out.querySelector('select');for(const j of matches)sel.append(new Option(models[j][0],j));sel.onchange=()=>{if(sel.value)show(+sel.value,k)};return}
+ if(explicit||k.endsWith('/A')||/^A\d{4}$/.test(k))out.innerHTML='<article>'+(!k?'Enter a code or choose a model below.':/^\d{12,}$/.test(k)?'Please use a model number, never your IMEI.':'This code is not listed yet. Try the A-number or choose your model below.')+'</article>';
+}
 input.oninput=()=>lookup(false);
-document.querySelector('#lookup form').onsubmit=e=>{e.preventDefault();lookup(true);input.blur();out.scrollIntoView({block:'nearest'})};
-document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{input.value=b.textContent;lookup(true)});
+const reveal=()=>out.scrollIntoView({block:'start'});
+document.querySelector('#lookup form').onsubmit=e=>{e.preventDefault();input.blur();lookup(true);reveal()};
+browse.onchange=()=>{if(browse.value){input.value='';show(+browse.value);reveal()}};
+document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{input.value=b.textContent;lookup(true);reveal()});
+const requested=new URLSearchParams(location.search).get('model')||'';
+if(/^(?:[A-Z0-9]{5}(?:[A-Z]{1,3}\/[A-Z])?|[a-z]+\d+,\d+)$/i.test(requested)){input.value=requested;lookup(true);reveal()}
+})();
 </script></body></html>
