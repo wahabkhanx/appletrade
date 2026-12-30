@@ -26,11 +26,11 @@ body{background:#f5f5f7;color:#17171a}
 #lookup aside,#notice:not(:empty){padding:15px;background:#f4f6fa;border-radius:14px;margin-bottom:18px}
 #lookup #notice.warn{background:#fff1d8;color:#783c00}
 @media(max-width:510px){#lookup form div,#compare{flex-direction:column}#lookup dl{font-size:14px}}
-#lookup .head{display:flex;align-items:center;gap:12px}#lookup .head img{object-fit:contain;width:26%;max-height:140px}#lookup .head h2{font-size:clamp(23px,4vw,32px);overflow-wrap:anywhere}#lookup .go{color:white}#lookup .sample{margin:3px 0}#lookup select{margin-top:5px}#result{scroll-margin-top:165px}#lookup small{overflow-wrap:anywhere}#lookup form div{margin-bottom:6px}#lookup summary{font-weight:600}</style><script src="product-images.js?v=20261006-3"></script><script src="device-directory.js?v=1"></script><script src="international.js?v=1"></script></head><body><script>
+#lookup .head{display:flex;align-items:center;gap:12px}#lookup .head img{object-fit:contain;width:26%;max-height:140px}#lookup .head h2{font-size:clamp(23px,4vw,32px);overflow-wrap:anywhere}#lookup .go{color:white}#lookup .sample{margin:3px 0}#lookup select{margin-top:5px}#result{scroll-margin-top:165px}#lookup small{overflow-wrap:anywhere}#lookup form div{margin-bottom:6px}#lookup summary{font-weight:600}</style><script src="product-images.js?v=20261006-3"></script><script src="device-directory.js?v=1"></script><script src="international.js?v=1"></script><script src="apple-listings.js?v=1"></script></head><body><script>
 shell('checker','Device Checker | AppleTrade.ae',`<main id="lookup">
 <small>IPHONE &nbsp; / &nbsp; IPAD &nbsp; / &nbsp; MAC</small>
 <h1>Device Checker</h1>
-<p>Enter the full part number for your iPhone, iPad or Mac. Include the ending, such as LL/A or AH/A.</p>
+<p>Enter the full part number for your iPhone, iPad or Mac. Keep the first letter and the full ending, such as LL/A, CH/A or X/A.</p>
 <article><form><label for="code">Part number, model number or device name</label><div><input id="code" placeholder="MJR74AH/A or A3713" maxlength="110" autocomplete="off" spellcheck="false" autocapitalize="characters"><button>Check device</button></div></form>
 Try <button class="sample">MLEW3LL/A</button> <button class="sample">A3354</button> <button class="sample">A2337</button>
 <details><summary>Where do I find the number?</summary><p>iPhone or iPad — open Settings → General → About. Copy the value beside Model Number. Tap it to switch to the A-number.</p><p>Mac — open System Information → Hardware and look for Model Identifier or Model Number. You can also use the part number on the box. Keep serial numbers and IMEIs private.</p></details></article>
@@ -55,6 +55,31 @@ for(const [k,v] of Object.entries(retail)){
 const listedMarkets={J:'Japan',LL:'United States',CH:'China mainland',ZA:'Hong Kong'};
 for(const k of regionalListings)if(!parts.has(k))parts.set(k,parts.get(k.slice(0,5)));
 for(const [code,record] of [...parts])if(code.includes('/')&&!parts.has(code.slice(0,5)))parts.set(code.slice(0,5),record);
+const apple=window.appleListings||{},country=window.appleMarkets||{};
+const observed=new Map(), bases=new Map();
+for(const [key,item] of Object.entries(apple)){
+ const [i,c,s,ref,ram,stores]=item;
+ if(!models[i])continue;
+ const prefix=key.slice(0,5),suffix=key.slice(5).split('/')[0];
+ const record=[i,c,s];
+ parts.set(key,record);
+ const known=bases.get(prefix);
+ if(known===undefined)bases.set(prefix,record);
+ else if(known&&String(known)!==String(record))bases.set(prefix,null);
+ if(!observed.has(suffix))observed.set(suffix,new Set());
+ for(const r of stores)observed.get(suffix).add(country[r]);
+}
+for(const [base,row] of bases){
+ if(row&&!parts.has(base))parts.set(base,row);
+ if(!row)parts.delete(base);
+}
+function prefixNote(k){
+ const key=k[0];
+ return ({N:'N can indicate a service replacement. A replacement can be genuine.',F:'F can indicate a refurbished unit. Check the listing or service documents.',M:'M is commonly used for retail products. It does not rule out later repairs.',P:'P can indicate a personalised order.',O:'O is unverified. Check whether the character is a zero.'})[key]||'No device history can be inferred from this prefix.';
+}
+function possibleMarkets(s){
+ return [...new Set([...(observed.get(s)||[]),...(markets[s]||'').split(', ').filter(Boolean)])].join(', ');
+}
 const regions={"A3473":"USA, Puerto Rico","A3716":"Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar","A3718":"China mainland","A3717":"other countries and regions","A3472":"USA, Puerto Rico","A3713":"Japan, Guam, USVI, Canada, Mexico, Saudi Arabia, UAE, Oman, Kuwait, Bahrain, Qatar","A3715":"China mainland","A3714":"other countries and regions","A3575":"United States, Puerto Rico, Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3635":"China mainland","A3634":"other countries and regions","A3257":"United States, Puerto Rico","A3525":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3527":"China mainland","A3526":"other countries and regions","A3256":"United States, Puerto Rico","A3522":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3524":"China mainland","A3523":"other countries and regions","A3258":"United States, Puerto Rico","A3519":"Bahrain, Canada, Guam, Japan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3521":"China mainland","A3520":"other countries and regions","A3260":"United States, Puerto Rico, Bahrain, Canada, Guam, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3516":"Japan","A3518":"China mainland","A3517":"other countries and regions","A3212":"United States, Puerto Rico","A3408":"Bahrain, Canada, Iraq, Guam, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, and U.S. Virgin Islands","A3410":"China mainland","A3409":"other countries and regions","A3084":"United States, Puerto Rico","A3295":"Bahrain, Canada, Iraq, Guam, Japan, Jordan, Kuwait, Mexico, Oman, Qatar, Saudi Arabia, United Arab Emirates, U.S. Virgin Islands","A3297":"China mainland, Hong Kong, Macao","A3296":"other countries and regions","A3083":"United States, Puerto Rico","A3294":"China mainland, Hong Kong, Macao","A3293":"other countries and regions","A3082":"United States, Puerto Rico","A3291":"China mainland, Hong Kong, Macao","A3290":"other countries and regions","A3081":"United States, Puerto Rico","A3288":"China mainland, Hong Kong, Macao","A3287":"other countries and regions","A2849":"United States, Puerto Rico","A3105":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3108":"China mainland, Hong Kong, Macao","A3106":"other countries and regions","A2848":"United States, Puerto Rico","A3101":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3104":"China mainland, Hong Kong, Macao","A3102":"other countries and regions","A2847":"United States, Puerto Rico","A3093":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3096":"China mainland, Hong Kong, Macao","A3094":"other countries and regions","A2846":"United States, Puerto Rico","A3089":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A3092":"China mainland, Hong Kong, Macao","A3090":"other countries and regions","A2651":"United States, Puerto Rico","A2893":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2896":"China mainland, Hong Kong, Macao","A2895":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2894":"other countries and regions","A2650":"United States, Puerto Rico","A2889":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2892":"China mainland, Hong Kong, Macao","A2891":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2890":"other countries and regions","A2632":"United States, Puerto Rico","A2885":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2888":"China mainland, Hong Kong, Macao","A2887":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2886":"other countries and regions","A2649":"United States, Puerto Rico","A2881":"Canada, Guam, Japan, Mexico, Saudi Arabia, and U.S. Virgin Islands","A2884":"China mainland, Hong Kong, Macao","A2883":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2882":"other countries and regions","A2595":"United States, Canada, Puerto Rico, U.S. Virgin Islands, Guam, Mexico, Saudi Arabia","A2782":"Japan","A2784":"Russia, Armenia, Belarus, Kazakhstan, Kyrgyzstan","A2785":"China","A2783":"other countries and regions","A2484":"United States","A2641":"Canada, Japan, Mexico, Saudi Arabia","A2644":"China mainland, Hong Kong, Macao","A2645":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2643":"other countries and regions","A2483":"United States","A2636":"Canada, Japan, Mexico, Saudi Arabia","A2639":"China mainland, Hong Kong, Macao","A2640":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2638":"other countries and regions","A2482":"United States","A2631":"Canada, Japan, Mexico, Saudi Arabia","A2634":"China mainland, Hong Kong, Macao","A2635":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2633":"other countries and regions","A2481":"United States","A2626":"Canada, Japan, Mexico, Saudi Arabia","A2629":"China mainland","A2630":"Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia","A2628":"other countries and regions","A2342":"United States","A2410":"Canada, Japan","A2412":"China mainland, Hong Kong, Macao","A2411":"other countries and regions","A2341":"United States","A2406":"Canada, Japan","A2408":"China mainland, Hong Kong, Macao","A2407":"other countries and regions","A2172":"United States","A2402":"Canada, Japan","A2404":"China Mainland, Hong Kong, Macao","A2403":"other countries and regions","A2176":"United States","A2398":"Canada, Japan","A2400":"China mainland","A2399":"other countries and regions","A2160":"Canada, United States","A2217":"China mainland, Hong Kong, Macao","A2215":"other countries and regions","A2161":"Canada, United States","A2220":"China mainland, Hong Kong, Macao","A2218":"other countries and regions","A2111":"Canada, United States","A2223":"China mainland, Hong Kong, Macao","A2221":"other countries and regions"};
 const norm=x=>x.toUpperCase().replace(/[\s().-]/g,'');
 const families=['iPhone','iPad','Mac'];
@@ -74,10 +99,14 @@ function show(i,code='',part=null,partial=false){
  row('Chip',m?.chip||name.match(/\b[MA]\d+(?: Pro| Max| Ultra)?\b/)?.[0]);
  const suffix=code.slice(5).split('/')[0];
  const known=part&&!partial;
- const market=regions[code]||(known?(retail[code]?.[3]||(regionalListings.has(code)?listedMarkets[suffix]:suffix==='LL'?'United States':'Middle East (UAE listing)')):'');
- const possible=(name==='iPhone 17 Pro'&&pro17[suffix])||markets[suffix];
- row(market?(retail[code]?'Listed market':'Market'):'Possible markets',market||(part&&possible)||'');
- if(part&&suffix)row('Region code',suffix);
+ const source=known&&apple[code];
+ const market=source?source[5].map(r=>country[r]).join(', '):regions[code]||(known?(retail[code]?.[3]||(regionalListings.has(code)?listedMarkets[suffix]:suffix==='LL'?'United States':'Middle East (UAE listing)')):'');
+ const possible=(name==='iPhone 17 Pro'&&pro17[suffix])||possibleMarkets(suffix);
+ row(source?'Apple storefronts':market?(retail[code]?'Listed market':'Market'):'Possible markets',market||(part&&possible)||'');
+ if(part&&suffix)row('Region code',suffix+(possible||market?'':' (unverified)'));
+ if(source&&source[4])row('Memory',source[4]);
+ if(source)row('Listing',source[3]?'Apple Certified Refurbished':'Apple Store');
+ if(part&&/^N/.test(code))row('Prefix','N · Possible service replacement');
  if(type==='iPhone'&&(m?.id==='air'||parseInt(m?.id)>=14&&market.startsWith('United States')||parseInt(m?.id)>=17&&/United Arab Emirates|UAE|Japan/.test(market)))row('SIM','eSIM only');
  const select=(label,k,options)=>'<label>'+label+'<select id="'+k+'"><option value="">Select…</option>'+[...new Set(options)].map(c=>'<option>'+c+'</option>').join('')+'<option>Other</option></select></label>';
  const compare=colour&&capacity,full=part&&!partial;
@@ -87,7 +116,7 @@ function show(i,code='',part=null,partial=false){
  (!compare?'<p>'+(part?'Some configuration details are unavailable.':'For exact storage and colour, try the full part number.')+'</p>':'')+
  '<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+
  (compare?'<strong>Compare with your device</strong><div id="compare">'+select('Current colour','finish',[colour,...colors])+select('Capacity','size',[capacity,...sizes])+'</div><div id="notice" role="status"></div>':'')+
- '<aside><b>Refurbishment status unknown.</b> A code cannot verify repairs.'+(type==='iPhone'?' Check <a href="https://support.apple.com/en-ae/102658">Parts and Service History</a> where available.':'')+'</aside>'+
+ '<aside><b>Device authenticity unverified.</b> '+(source&&source[3]?'Apple lists this configuration as refurbished. ':part&&type==='iPhone'?prefixNote(code)+' ':'')+'A part number cannot prove the physical device is genuine or verify its repair history.'+(type==='iPhone'?' Check <a href="https://support.apple.com/en-ae/102658">Parts and Service History</a> where available.':'')+'</aside>'+
  (url?'<a class="go" href="'+url+'">Explore model →</a>':'')+'</article>';
  if(m&&colour&&m.colors.includes(colour)&&window.deviceImageSources){
  const urls=deviceImageSources(m,cat,colour).slice(),img=new Image();img.alt=name+' in '+colour;
@@ -110,8 +139,19 @@ function lookup(explicit){
  out.innerHTML='<article><small>MARKET ONLY</small><h2>'+(gulf?'UAE &amp; Middle East':'US market')+'</h2><p>'+(gulf?'TRA and TDRA refer to UAE equipment approval. The Middle East has several Apple sales codes.':'LL/A is a sales suffix shared by many products.')+' Enter the full number from your device to see its model, colour and storage.</p>Example <button class="sample">'+(gulf?'MJR74AH/A':'MLEW3LL/A')+'</button></article>';
  const example=out.querySelector('button');example.onclick=()=>{input.value=example.textContent;lookup(true)};return
  }
+ const labels={CHINA:'CH',SINGAPORE:'SG',JAPAN:'J',HONGKONG:'HK',NA:'N',JNA:'JN',CHA:'CH',ZAA:'ZA',ZPA:'ZP',HNA:'HN',AHA:'AH'};
+ const tag=labels[k]||k.replace(/\/A$/,'');
+ if(/^[A-Z]{1,3}$/.test(tag)&&(markets[tag]||observed.has(tag)||['N','O','JN','SG','HK','P'].includes(tag)||k.endsWith('/A'))){
+  const target=tag==='SG'?'Singapore':tag==='HK'?'Hong Kong':'';
+  const examples=Object.entries(apple).filter(([key,v])=>target?v[5].some(r=>country[r]===target):key.slice(5).split('/')[0]===tag);
+  const locations=possibleMarkets(tag);
+  out.innerHTML='<article><small>REGION OR PREFIX ONLY</small><h2>'+(target||tag+'/A')+'</h2><p>'+(target?'Apple uses different suffixes across product lines.':locations?'Possible markets — '+locations+'.':'This suffix is unverified. Check the letters on the device.')+'</p><p>'+(tag==='N'||tag==='O'?prefixNote(tag)+' ':'')+'Enter the full part number to identify the device.</p></article>';
+  const example=examples.find(([k,v])=>v[0]===52&&!v[3])||examples[0];
+  if(example){let b=document.createElement('button');b.className='sample';b.textContent='Try '+example[0];b.onclick=()=>{input.value=example[0];lookup(true)};out.firstChild.append(b)}
+  return
+ }
  if(parts.has(k+'/A'))k+='/A';
- else if(/^[MNFPZ3][A-Z0-9]{4}[A-Z]{1,3}A$/.test(k)&&(!markets[k.slice(5)]||markets[k.slice(5,-1)])&&!ids.has(k)&&!k.startsWith('IPHONE'))k=k.slice(0,-1)+'/A';
+ else if(/^[MNOFGPZ3][A-Z0-9]{4}[A-Z]{1,3}A$/.test(k)&&(!markets[k.slice(5)]||markets[k.slice(5,-1)])&&!ids.has(k)&&!k.startsWith('IPHONE'))k=k.slice(0,-1)+'/A';
  if(!parts.has(k)&&/^[A-Z0-9]{5}[A-Z]{1,3}A$/.test(k)&&parts.has(k.slice(0,-1)+'/A'))k=k.slice(0,-1)+'/A';
  const base=/^[A-Z0-9]{5}[A-Z]{1,3}(?:\/[A-Z])?$/.test(k)?k.slice(0,5):'';
  
@@ -122,10 +162,12 @@ function lookup(explicit){
  if(matches.length>1){
  out.innerHTML='<article>Several models share this number. Choose yours.<select aria-label="Matching models"><option value="">Select model…</option></select></article>';
  const sel=out.querySelector('select');for(const j of matches)sel.append(new Option(models[j][0],j));sel.onchange=()=>{if(sel.value)show(+sel.value,k)};return}
- if(base&&/^[MFNPZ3][A-Z0-9]{4}[A-Z]{1,3}\/[A-Z]$/.test(k)){
- const suffix=k.slice(5).split('/')[0],possible=markets[suffix];
- out.innerHTML='<article><small>CONFIGURATION UNVERIFIED</small><h2>'+k+'</h2>'+(possible?'<p>Possible sales markets for '+suffix+' — '+possible+'.</p>':'')+'<p>We could not verify this exact configuration. Try the A-number, browse below or search for the full code.</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent('"'+k+'" Apple specs colour storage')+'">Search the web for '+k+' ↗</a></article>';return
+ if(base&&/^[A-Z3][A-Z0-9]{4}[A-Z]{1,3}\/[A-Z]$/.test(k)){
+ const suffix=k.slice(5).split('/')[0],possible=possibleMarkets(suffix);
+ out.innerHTML='<article><small>CONFIGURATION UNVERIFIED</small><h2>'+k+'</h2><p>'+prefixNote(k)+'</p>'+(possible?'<p>Possible sales markets for '+suffix+' — '+possible+'.</p>':'<p>Unknown regional suffix. Check the code on the device.</p>')+'<p>We could not verify this exact configuration. Try the A-number, browse below or search for the full code.</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent('"'+k+'" Apple specs colour storage')+'">Search the web for '+k+' ↗</a></article>';return
  }
+ if(explicit&&k&&!/^\d{12,}$/.test(k)&&!/^A\d{4}$|^[A-Z0-9]{5}[A-Z]{0,3}$|^(?:I?MAC|IPAD|IPHONE)/.test(k)){
+ out.innerHTML='<article><b>Unrecognised format</b><p>Enter a full part number such as MLEW3LL/A, an A-number or a model name. A typing error cannot establish authenticity.</p></article>';return}
  if(explicit||k.endsWith('/A')||/^A\d{4}$/.test(k))out.innerHTML='<article>'+(!k?'Enter a code or choose a model below.':/^\d{12,}$/.test(k)?'Please use a model number, never your IMEI.':'This code is not listed yet. Try the A-number or choose your model below.')+'</article>';
 }
 input.oninput=()=>lookup(false);
