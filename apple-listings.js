@@ -7754,4 +7754,9 @@ window.appleListings={"FXN73NF/A":[83,"Blue","128GB",1,"",["at","de","ie","nl"]]
 "MGDU4SA/A":[254,"Space Black","2TB",0,"",["vn"]],
 "MGE74SA/A":[255,"Silver","2TB",0,"",["vn"]],
 "MGDQ4SA/A":[254,"","",0,"",["vn"]],
-"MGED4SA/A":[255,"Space Black","2TB",0,"",["vn"]]};
+"MGED4SA/A":[255,"Space Black","2TB",0,"",["vn"]],
+"MYEA3BR/A":[42,"Pink","128GB",0,"",["br"]],
+"MYE73BR/A":[42,"Black","128GB",0,"",["br"]],
+"MYEC3BR/A":[42,"Ultramarine","128GB",0,"",["br"]],
+"MYE93BR/A":[42,"White","128GB",0,"",["br"]],
+"MYED3BR/A":[42,"Teal","128GB",0,"",["br"]]};
